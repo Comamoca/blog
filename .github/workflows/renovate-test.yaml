@@ -73,9 +73,12 @@ jobs:
       # テストスイート全体を走らせる。互換性テストは dist/ を参照するので、
       # 先に DISABLE_LINKCARD=1 でビルドしておく必要がある
       # (deploy ジョブの test suite と同じ条件)。
+      # tests/markdown_output.test.ts は .md の存在を見るため、
+      # ssg/run-markdown.ts もテスト前に走らせる (deploy ジョブと同じ)。
       - name: Run test suite
         run: |
           nix develop .#ci --command bash -c '
             DISABLE_LINKCARD=1 vp build &&
+            node --experimental-strip-types ssg/run-markdown.ts &&
             BUILD_OUTPUT_DIR=dist vp run test
           '
