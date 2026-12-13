@@ -1,0 +1,12 @@
+# pnpm の設定ファイル。workspace は使っていないので packages: は置かず、
+# 設定の置き場としてだけ使う (pnpm 10 以降、ビルドスクリプトの許可設定は
+# package.json の "pnpm" フィールドではなくここから読まれる)。
+
+# puppeteer は ox-content の推移的依存で、このブログのビルドでは使わない。
+# postinstall が Chrome をダウンロードするだけなので実行させない。
+#
+# 宣言が無いと pnpm 12 以降は ERR_PNPM_IGNORED_BUILDS で install 自体が
+# 失敗する (pnpm 10 では warning に留まる)。allowBuilds は pnpm 10.26 で
+# 追加され、11 で ignoredBuiltDependencies 等を置き換えた設定。
+allowBuilds:
+  puppeteer: false
