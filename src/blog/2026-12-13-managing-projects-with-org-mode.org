@@ -1,0 +1,267 @@
+#+TITLE: org-modeで作るプロジェクトダッシュボード
+#+DESCRIPTION: org-modeでプロジェクトダッシュボードを作る方法について
+#+DATE: [2026-12-13 Sun]
+#+FILETAGS: :emacs:orgmode:
+#+EMOJI: 🦊
+#+DRAFT: true
+
+この記事は[[https://qiita.com/advent-calendar/2026/emacs][Emacsアドベントカレンダー]]13日目の記事です。
+
+今回はorg-modeでプロジェクトダッシュボードを作成する方法を解説していきます。
+なおこの記事でのプロジェクトはすべてOSS等の個人開発プロジェクトのこととします。
+
+** 要約
+- org-modeをプロジェクト管理に活用すると便利
+- プロジェクト管理にはom-dashなどが便利
+- org-mode自体は難しくないが、自由度の高さがハードルを上げている
+- org-modeを取り入れる際は自身のワークフローを意識すると取り込みやすい
+
+** プロジェクトの管理方法について
+そこそこコード量の多いプロジェクトとかだと現状を把握するのがたいへんになります。
+そのため、プロジェクトの現状を管理する必要があります。
+たとえば、ざっくり以下のような方法があると思っています。
+
+*** project rootにファイル一枚置く
+=memo.md= などをproject rootに置く運用です。
+やっている人をちらほら見かけるので、意外とやっている人も多そうです。
+
+この方法のメリットは始めるコストがほぼゼロなこと、反対にデメリットは込み入ってきたことを書くには力不足なことが挙げられると思います。
+最近はcoding agentもあるので、実はこの方法は今となってはかなり有用なのかもしれないですね。
+
+*** GitHub Project
+大規模OSSとかだとたまに使っているところがあります。
+ガントチャートやカンバンが使えたりするので、リリース日程が決まっていて計画的に開発を進めたい場合は使えそうです。
+また、GitHub上にあるのでissue/PRとの紐付けがスムーズなのはメリットです。ただ、始めるには何かと準備が必要だったりするので、そこはデメリットになりそうです。
+
+*** 他の管理ツール
+この中で一番始めるコストが大きそうです。
+使いやすいツールを使えば生産性の向上が期待できますが、初期投資のコストが大きいです。
+個人開発で使うには割に合わないかな、という印象があります。
+
+** org-modeでプロジェクトダッシュボードを作る
+ここまでプロジェクトを管理する方法についてざっくり挙げてきました。
+僕は最近になってorg-modeを使ってプロジェクトダッシュボードを作って運用するようにしました。
+
+発想のベースはproject rootにファイルを一枚置く方法で、org-modeはmarkdownより表現力が高いため、最近はorgファイルをフォーマットとして使っています。
+
+** 実際の運用事例
+*** 前提
+- リポジトリ管理はghq
+- worktree管理はworktrunk
+  - worktreeはghq管理下に作成している
+  - プロジェクトとworktreeの移動はシェルではfzf、Emacsではprojectileで行っている
+
+この方法の特徴として、ghqで配置したリポジトリのパスは一意なため、識別子として使える点が挙げられます。
+また、worktreeを作成する際は =リポジトリ名.worktree名= という形式にしており、あいまい検索で絞り込む際に絞り込みやすくしています。
+
+*** ダッシュボードを作る
+まずリポジトリと1対1でorgファイルを用意します。
+orgファイルは、ghqと同じように =ユーザー名/リポジトリ名.org= というように作成します。
+
+次に、作成したorgファイルにプロジェクトの情報を書いていきます。
+
+作成したorgファイルに以下の情報を記載しています。
+- issue
+- PR
+- TODO
+
+issueとPRの一覧表示にはom-dashを使用しています。
+
+https://github.com/gavv/om-dash
+
+om-dashはorg-modeのdynamic blockを使ってGitHubのissue/PRを取得しテーブルで表示するパッケージです。
+このブログを公開しているリポジトリのPRを一覧表示する例は以下のとおりです。
+
+#+begin_src org
+#+BEGIN: om-dash-github :repo "Comamoca/blog" :type issue :open "*"
+** TODO issues (Comamoca/blog)
+   |-------+-----+---------------+------------------------------------|
+   | state | no. | author        | title                              |
+   |-------+-----+---------------+------------------------------------|
+   | OPEN  | [[https://github.com/Comamoca/blog/issues/6][#6 ]] | @Comamoca     | [[https://github.com/Comamoca/blog/issues/6][前後の日報のリンクを追加する      ]] |
+   | OPEN  | [[https://github.com/Comamoca/blog/issues/10][#10]] | @Comamoca     | [[https://github.com/Comamoca/blog/issues/10][検索機能の改善             ]]        |
+   | OPEN  | [[https://github.com/Comamoca/blog/issues/12][#12]] | @Comamoca     | [[https://github.com/Comamoca/blog/issues/12][見出しの改善              ]]         |
+   | OPEN  | [[https://github.com/Comamoca/blog/issues/20][#20]] | @app/renovate | [[https://github.com/Comamoca/blog/issues/20][Dependency Dashboard]]               |
+   | OPEN  | [[https://github.com/Comamoca/blog/issues/25][#25]] | @Comamoca     | [[https://github.com/Comamoca/blog/issues/25][text-autospaceの導入   ]]            |
+   |-------+-----+---------------+------------------------------------|
+#+END:
+#+end_src
+
+*** projectile
+プロジェクトの切り替えにはprojectileを使用しています。
+また、一覧表示する対象は =~/.ghq/github.com/= から深さ2までのリポジトリにしています。
+
+#+begin_src emacs-lisp
+(setq projectile-project-search-path
+      `(,(cons (expand-file-name "~/.ghq/github.com/") 2)))
+#+end_src
+
+ghq管理下にあるリポジトリの移動には =projectile-switch-project= を使っています。
+elispを使って切り替えた後にプロジェクトダッシュボードとして使っているorgファイルを表示するようにしています。
+
+また、新規にcloneしたリポジトリなどダッシュボードが存在しない場合は新たにファイルを作成するようにしています。
+これによりダッシュボードを作成するコストを極力抑えています。
+
+#+begin_src emacs-lisp
+;; init.el にそのまま貼れば動く最小構成です。
+;; 実際の設定では、これに加えて om-dash の非同期更新などをしています。
+(require 'org)
+(require 'projectile)
+
+(defvar my/project-notes-dir
+  (expand-file-name "project" org-directory)
+  "プロジェクトダッシュボードの org ファイルを置くディレクトリ。")
+
+(defun my/worktree-main-repo-name (root)
+  "ROOT が Git worktree なら、メインリポジトリのディレクトリ名を返す。
+worktree の .git はファイルで、中身が gitdir: <main>/.git/worktrees/<name> になっている。"
+  (when-let* ((git-file (expand-file-name ".git" root))
+              ((file-regular-p git-file)))
+    (with-temp-buffer
+      (insert-file-contents git-file)
+      (goto-char (point-min))
+      (when (looking-at "gitdir: \\(.+\\)$")
+        (let* ((gitdir-path (match-string-no-properties 1))
+               (main-repo (file-name-directory
+                           (directory-file-name
+                            (file-name-directory
+                             (directory-file-name
+                              (file-name-directory gitdir-path)))))))
+          (file-name-nondirectory (directory-file-name main-repo)))))))
+
+(defun my/project-notes-file ()
+  "現在のプロジェクトに対応する <author>/<repo>.org のパスを返す。
+ghq のパス (.../github.com/<author>/<repo>) から author と repo を取り出す。
+worktree はメインリポジトリの org ファイルに解決する。"
+  (when-let* ((root (projectile-project-root))
+              (components (split-string (directory-file-name root) "/" t))
+              (repo (or (my/worktree-main-repo-name root)
+                        (car (last components))))
+              (author (car (last components 2))))
+    (let ((dir (expand-file-name author my/project-notes-dir)))
+      (make-directory dir t)
+      (expand-file-name (concat repo ".org") dir))))
+
+(defun my/project-notes-slug ()
+  "開いている org ファイルのパスから \"author/repo\" を返す。"
+  (format "%s/%s"
+          (file-name-nondirectory
+           (directory-file-name (file-name-directory buffer-file-name)))
+          (file-name-base buffer-file-name)))
+
+(defun my/project-dashboard-blocks (slug)
+  "SLUG (\"author/repo\") の PR と issue を表示する om-dash のブロックを返す。"
+  (format "#+BEGIN: om-dash-github :repo \"%s\" :type pullreq :open \"*\" :closed \"-1mo\"
+#+END:
+
+#+BEGIN: om-dash-github :repo \"%s\" :type issue :open \"*\"
+#+END:" slug slug))
+
+(defun my/open-project-notes ()
+  "現在のプロジェクトのダッシュボードを開く。なければテンプレートから作る。"
+  (interactive)
+  (let* ((file-path (my/project-notes-file))
+         ;; find-file 後のバッファはプロジェクト外にあり
+         ;; projectile-project-root が nil を返すので、先に取得しておく
+         (project-root (and file-path (projectile-project-root))))
+    (if file-path
+        (progn
+          (find-file file-path)
+          ;; ダッシュボードから compile などをプロジェクト内で実行できるようにする
+          (when project-root
+            (setq default-directory (file-name-as-directory project-root)))
+          ;; ダッシュボード用のファイルがない場合はテンプレートを自動で作成する
+          (when (= (buffer-size) 0)
+            (insert (format "#+title: %s\n\n%s\n\n* Tasks\n\n* Notes\n\n"
+                            (file-name-base (buffer-file-name))
+                            (my/project-dashboard-blocks
+                             (my/project-notes-slug))))))
+      (message "Not in a project"))))
+
+;; projectile-switch-project でプロジェクトを切り替えたらダッシュボードを開く
+(setq projectile-switch-project-action #'my/open-project-notes)
+#+end_src
+
+projectileでは上記の関数を =projectile-switch-project-action= として設定することで、switchの際にダッシュボードを開くようにしています。
+テンプレートに挿入したom-dashのブロックは =C-c C-x C-u= (=org-dblock-update=) で更新できます。
+
+実際に使っている設定は[[https://github.com/Comamoca/dotfiles/blob/2987a3a33665683788e565be955c784a1e144f9a/emacs.d/init.el#L756-L887][こちら]]です。
+
+*** TODO管理
+プロジェクトダッシュボードではTODO管理もしています。
+org-modeにはTODOを管理する機能があり、 =** TODO タスク名= のように記載するとorg内部でTODOとして扱われます。
+このTODO機能はなかなか高機能で、elispを用いて任意の状態を追加できます。
+
+たとえば、僕の場合は以下の状態をelispで定義して追加しています。
+これらの状態は =C-c C-t= で切り替えられるようにしています。
+
+#+begin_src emacs-lisp
+(leaf org
+  :custom
+  ((org-todo-keywords .
+                      '((sequence "TODO(t)" "NEXT(n)" "PROG(i)" "WAIT(w@/!)" "|" "DONE(d!)" "CANCELED(c@)")))))
+#+end_src
+
+*** org-agenda
+あわせて、orgで記述したTODOはorg-agendaで集約しています。
+org-agendaは複数のorgファイルに記載している内容を集約するパッケージです。
+さきほどプロジェクトごとに1対1でorgファイルを作成すると書きましたが、org-agendaを使うと複数のプロジェクトに存在するTODOを1つに集約できます。
+
+*** org-ql
+また、orgファイルを集約するという観点では[[https://github.com/alphapapa/org-ql][org-ql]]というパッケージを使っています。
+このパッケージはorgファイルに対してクエリを実行できるパッケージです。
+このパッケージはそのまま使うというより、他のパッケージのベースとして使われるケースが多いです。
+
+*** om-dash
+orgファイルを元にダッシュボードを作成できるパッケージです。
+これまではプロジェクトごとにダッシュボードを作成していましたが、om-dashはEmacsを起動した際の画面に表示する内容をorgファイルで作成できます。
+
+さきほど挙げたorg-qlも使われていて、複数のorgファイルに記載されているTODOを集約しom-dashに表示できます。
+
+*** org-modeの運用全体の話
+org-modeは難しいとよく言われるが、org-mode単体は難しくないと考えています。
+実際に表記の難易度もmarkdownの範囲なら特段難しくありません。
+
+org-modeの根本的な難しさはエコシステムの幅広さと自由度の高さにあると思っており、以前Scrapboxにこんな事を書きました。
+
+https://scrapbox.io/comamoca/org-mode%E3%81%AE%E9%9B%A3%E3%81%97%E3%81%95%E3%81%AE%E6%9C%AC%E8%B3%AA%E3%81%AForg-mode%E3%81%AB%E5%AD%98%E5%9C%A8%E3%81%97%E3%81%AA%E3%81%84
+
+** まとめ
+org-modeを使ってプロジェクトダッシュボードを作成するといろいろ便利です。
+プロジェクトの情報を集める方法としてom-dashを使うとリポジトリの情報を動的に収集できてより使いやすくなります。
+
+org-mode自体は難しくないですが、org-modeの巨大なエコシステムと自由度の高さによってハードルが上がっています。
+そこで、まずは通常のmarkdownとしてorg-modeを使い始めて、徐々に他の機能を取り入れていくのが良いです。
+
+また、org-modeを取り入れる際は自身のワークフローを意識すると取り込みやすくなります。
+
+** 補足: om-dashで表の右端がガタガタになる
+現状のom-dashでは、org-modernと併用している状態で日本語を含むissue/PRを一覧にした際、右端がガタガタになるという問題があります。
+これは全角文字列を文字幅の計算に考慮していないという問題があるためで、僕は以下のworkaroundで直して使っています。
+
+#+begin_src emacs-lisp
+(defun my/om-dash-realign-table (orig &rest args)
+  "om-dash が表を挿入した直後に `org-table-align' で整形し直す。"
+  (let ((start (point))
+        (end (copy-marker (point) t)))
+    (prog1 (apply orig args)
+      (save-excursion
+        (goto-char start)
+        (skip-chars-forward " \t\n")
+        (when (org-at-table-p)
+          (org-table-align)))
+      (goto-char end)
+      (set-marker end nil))))
+
+(with-eval-after-load 'om-dash
+  (advice-add 'om-dash--insert-table :around #'my/om-dash-realign-table))
+#+end_src
+
+また、英文字と日本語で同じフォントを使うようにし、フォントサイズを偶数ピクセルにしています。
+
+#+begin_src emacs-lisp
+(push '(font . "UDEV Gothic NF:pixelsize=20") default-frame-alist)
+
+(dolist (script '(han kana cjk-misc))
+  (set-fontset-font t script (font-spec :family "UDEV Gothic NF")))
+#+end_src
