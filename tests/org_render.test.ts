@@ -201,3 +201,29 @@ test("org レンダリング: ブロック外の見出しはそのまま見出�
   assert(/<h\d[^>]*>[\s\S]*?見出し/.test(html), "ブロックの外の `**` は見出しのままであること");
   assert(!html.includes(",**"), "ブロック外の行にカンマが付かないこと");
 });
+
+// shiki の org 文法はテーブルのルールを持たないため、ssg/highlight.ts で
+// 行頭 `|` の行を拾うルールを注入している。
+test("org レンダリング: org ブロック内のテーブルがハイライトされる", async () => {
+  const { html } = await renderOrg(
+    fnWrap(`#+begin_src org\n| state | no. |\n|-------+-----|\n| OPEN  | #1  |\n#+end_src`),
+    "test.org",
+  );
+
+  const block = html.slice(html.lastIndexOf("<pre", html.indexOf("state")), html.indexOf("</pre>"));
+  for (const row of ["| state | no. |", "|-------+-----|"]) {
+    const line = block.split("\n").find((l) => l.includes(row));
+    assert(line !== undefined, `テーブル行 ${row} が出力に含まれること`);
+    assertStringIncludes(line, "#89B4FA", `テーブル行 ${row} に色が付くこと`);
+  }
+});
+
+test("org レンダリング: 他言語のハイライトはテーマ差し替えの影響を受けない", async () => {
+  const { html } = await renderOrg(
+    fnWrap("#+begin_src ts\nconst x: number = 1;\n#+end_src"),
+    "test.org",
+  );
+
+  assertStringIncludes(html, `<pre class="shiki`, "ts ブロックがハイライトされること");
+  assert(/color:#CBA6F7/i.test(html), "catppuccin-mocha のキーワード色が出ること");
+});
