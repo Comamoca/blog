@@ -26,6 +26,7 @@ const highlighter = await createHighlighter({
     "gleam",
     "clojure",
     "ssh-config",
+    "org",
   ],
 });
 
