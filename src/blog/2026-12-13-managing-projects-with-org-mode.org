@@ -3,7 +3,7 @@
 #+DATE: [2026-12-13 Sun]
 #+FILETAGS: :emacs:orgmode:
 #+EMOJI: 🦊
-#+DRAFT: true
+#+DRAFT: false
 
 この記事は[[https://qiita.com/advent-calendar/2026/emacs][Emacsアドベントカレンダー]]13日目の記事です。
 
