@@ -208,6 +208,44 @@ function imageParagraphNormalize() {
   }
 }
 
+/**
+ * verbatim ブロック (`#+begin_src` / `#+begin_example` など) の中で、見出しに
+ * 見える行を org 標準のカンマエスケープ (`,** foo`) へ変換する。
+ *
+ * uniorg-parse は section を切り出す段階で見出しらしき行をブロックより先に
+ * 走査するため、囲っている見出しより浅いレベルの `**` がブロック内にあると、
+ * そこで section が切れて `#+begin_src` ごと消える (ブロックの中身が素の org
+ * としてパースされ、テーブルや keyword になってしまう)。Emacs の
+ * `org-edit-special` が書き戻すのと同じエスケープを入力側で補うことで、
+ * 記事側ではエスケープなしの素のまま書ける。
+ *
+ * カンマは uniorg-parse が `src-block` の value を作るときに剥がすので、
+ * 出力される本文は変わらない。既に `,` が付いている行は対象外。
+ */
+export function escapeHeadlinesInBlocks(source: string): string {
+  const begin = /^[ \t]*#\+begin_(\S+)/i;
+  const headline = /^\*+(?:[ \t]|$)/;
+  let blockType: string | null = null;
+
+  return source
+    .split("\n")
+    .map((line) => {
+      if (blockType === null) {
+        const match = begin.exec(line);
+        if (match) blockType = match[1].toLowerCase();
+        return line;
+      }
+
+      if (line.trim().toLowerCase() === `#+end_${blockType}`) {
+        blockType = null;
+        return line;
+      }
+
+      return headline.test(line) ? `,${line}` : line;
+    })
+    .join("\n");
+}
+
 // DISABLE_LINKCARD で linkcard プラグイン自体を外す
 // (ネットワーク越しのOGP取得を伴うため)。
 const DISABLE_LINKCARD = process.env.DISABLE_LINKCARD !== undefined;
@@ -225,7 +263,7 @@ export async function renderOrg(source: string, file: string): Promise<{ html: s
       .use(imageParagraphNormalize)
       .use(footnoteNormalize)
       .use(rehypeStringify, { allowDangerousHtml: true })
-      .process(source);
+      .process(escapeHeadlinesInBlocks(source));
 
     return { html: footnotePost(String(result)) };
   } catch (error) {

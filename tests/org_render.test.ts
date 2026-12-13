@@ -168,3 +168,36 @@ test("org レンダリング: 中央寄せブロック内の画像属性も画�
   assert(!/<p width/.test(html), "段落側に width が残らないこと");
   assertStringIncludes(html, `</div>`, "中央寄せの div が閉じていること");
 });
+
+// uniorg-parse は section を切り出す段階で見出しらしき行をブロックより先に
+// 走査するため、囲っている見出しより浅いレベルの `**` がブロック内にあると
+// `#+begin_src` ごと消える。escapeHeadlinesInBlocks がこれを吸収する。
+test("org レンダリング: ブロック内の見出しらしき行でコードブロックが壊れない", async () => {
+  const { html } = await renderOrg(
+    fnWrap(
+      `*** 深い見出し\n#+begin_src org\n#+BEGIN: om-dash-github :repo "a/b"\n** TODO pull requests (a/b)\n| state | no. |\n|-------+-----|\n| OPEN  | #1  |\n#+END:\n#+end_src`,
+    ),
+    "test.org",
+  );
+
+  assert(
+    /<pre class="shiki[\s\S]*?\*\* TODO pull requests \(a\/b\)[\s\S]*?<\/pre>/.test(html),
+    "`** TODO` 行がハイライト済みコードブロックの中に収まること",
+  );
+  assert(
+    !/<h[1-6][^>]*>[^<]*TODO pull requests/.test(html),
+    "ブロック内の `**` が見出しとして漏れないこと",
+  );
+  assert(!html.includes("<table"), "ブロック内のテーブルが org のテーブルとして解釈されないこと");
+  assert(!html.includes(",**"), "エスケープ用のカンマが出力に残らないこと");
+});
+
+test("org レンダリング: ブロック外の見出しはそのまま見出しになる", async () => {
+  const { html } = await renderOrg(
+    fnWrap(`#+begin_src ts\nconst x = 1;\n#+end_src\n\n** 見出し\n\n本文。`),
+    "test.org",
+  );
+
+  assert(/<h\d[^>]*>[\s\S]*?見出し/.test(html), "ブロックの外の `**` は見出しのままであること");
+  assert(!html.includes(",**"), "ブロック外の行にカンマが付かないこと");
+});
