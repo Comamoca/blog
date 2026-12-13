@@ -5,15 +5,13 @@
  * - satoriのwasmロードは `fetch(dataURI, {credentials})` 形式で行われるが
  *   workerdはcredentialsフィールド・data URIを許可しないため、
  *   emscriptenが要求する最小限のインターフェースを持つ擬似Responseを返す
- * - バイト列からのWebAssembly.instantiate / harfbuzzのaddFunction内部の
+ * - バイト列からのWebAssembly.instantiate / emscriptenのaddFunction内部の
  *   WebAssembly.Module生成は動的コンパイル禁止で失敗するため、
- *   静的import済みのモジュール (layout.wasm / hb.wasm / shims/*.wasm) へ
- *   差し替える
+ *   静的import済みのモジュール (layout.wasm / shims/*.wasm) へ差し替える
  * - workerdのinstantiateはInstanceを直接返すため、emscriptenが期待する
  *   {instance} 形へ正規化する
  */
 import layoutWasmModule from "satori/layout.wasm";
-import hbWasmModule from "harfbuzzjs/hb.wasm";
 import shimVi from "og-wasm-shims/vi.wasm";
 import shimViiiffi from "og-wasm-shims/viiiffi.wasm";
 import shimViiiffffffi from "og-wasm-shims/viiiffffffi.wasm";
@@ -61,17 +59,23 @@ globalThis.fetch = (input, init) => {
   return normalize(ogFetch(input, init), input);
 };
 
-// satoriはlayout/harfbuzzのwasmをどちらもbase64で内蔵し、バイト列から
-// instantiateする。workerdは動的コンパイルを禁止するため静的importした
-// モジュールへ差し替えるが、どちらを渡すかはimportsの形で判別する。
-// (以前は無条件にlayout側へ差し替えていたため、harfbuzz初期化が
-// 「Import #0 ... is not an object or function」で恒久故障していた)
+// satoriはwasmをbase64で内蔵し、バイト列からinstantiateする。workerdは
+// 動的コンパイルを禁止するため静的importしたモジュールへ差し替えるが、
+// どれを渡すかはimportsの形で判別する。
+// satori 0.65 で harfbuzzjs への依存が外れ、残るのは layout.wasm だけに
+// なった (0.64 以前は wasi_snapshot_preview1 を持つ hb.wasm も来ていた)。
+// 判別せず無条件に差し替えると、新しいwasmが増えたときに
+// 「Import #0 ... is not an object or function」で恒久故障するため、
+// 一致しないものは下のthrowで気づけるようにしておく。
 function staticModuleFor(imports) {
-  if (typeof imports?.env?.resolve_calc === "function") {
+  // satori 0.65 の layout.wasm は wasm-bindgen ビルドで、importsのキーが
+  // "./layout_bg.js" になる。0.64 以前は emscripten ビルドで env.resolve_calc
+  // を持っていた。どちらも layout.wasm なので両方を受ける。
+  if (imports?.["./layout_bg.js"]) {
     return layoutWasmModule;
   }
-  if (imports?.wasi_snapshot_preview1) {
-    return hbWasmModule;
+  if (typeof imports?.env?.resolve_calc === "function") {
+    return layoutWasmModule;
   }
   return null;
 }
@@ -91,7 +95,7 @@ WebAssembly.instantiate = (source, imports) => {
   return normalize(ogInstantiate(source, imports), source);
 };
 
-// --- harfbuzzjs addFunction用 js-to-wasm shim の事前コンパイル供給 ---
+// --- emscripten addFunction用 js-to-wasm shim の事前コンパイル供給 ---
 const ogModule = WebAssembly.Module;
 const shimCache = new Map();
 
