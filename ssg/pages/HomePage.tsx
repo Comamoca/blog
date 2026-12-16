@@ -5,7 +5,7 @@ import type { PostSummary } from "./types.ts";
 
 export default function HomePage({ posts }: { posts: PostSummary[] }) {
   return (
-    <div className="mx-8 text-lg md:mx-auto" data-pagefind-ignore>
+    <div className="mx-8 text-lg md:mx-auto">
       <div className="my-10 flex justify-center">
         <Logo />
       </div>

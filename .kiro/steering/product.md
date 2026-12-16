@@ -13,8 +13,8 @@ primarily targeting developers and tech enthusiasts.
   broader accessibility
 - **Daily Diary Functionality**: Structured diary entries for regular technical
   journaling
-- **Search**: Pagefindによるクライアントサイド全文検索 (日本語はLinderaによる
-  形態素解析)
+- **Search**: ox-content (Rustコア) のBM25によるクライアントサイド全文検索
+  (日本語はCJK1文字ずつのunigramトークン)
 - **RSS Feed Generation**: Automatic RSS feed creation for content syndication
 - **Responsive Design**: Mobile-first design with TailwindCSS and DaisyUI
   components

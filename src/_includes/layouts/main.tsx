@@ -1,7 +1,7 @@
 import Header from "../../_components/Header.tsx";
 import Footer from "../../_components/Footer.tsx";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, TWITTER_USERNAME } from "../../consts.ts";
-import { PAGEFIND_INIT_SCRIPT } from "../../../ssg/pagefind-client.ts";
+import { SEARCH_INIT_SCRIPT } from "../../../ssg/search-client.ts";
 import { markdownUrlFor } from "../../../ssg/markdown-path.ts";
 import { WEBMCP_SCRIPT } from "../../../ssg/webmcp-client.ts";
 import { siteJsonLd } from "../../../ssg/json-ld.ts";
@@ -53,8 +53,7 @@ export default (data: MainLayoutData) => {
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
-        <script src="/pagefind/pagefind-ui.js" data-cfasync="false"></script>
-        <script data-cfasync="false">{raw(PAGEFIND_INIT_SCRIPT)}</script>
+        <script data-cfasync="false">{raw(SEARCH_INIT_SCRIPT)}</script>
         <script data-cfasync="false">{raw(WEBMCP_SCRIPT)}</script>
       </body>
     </html>

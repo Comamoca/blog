@@ -24,7 +24,7 @@ Comamoca (Comamoca) の個人ブログ。主に日本語で、技術記事 (プ�
 - 記事ページ・固定ページには `<link rel="alternate" type="text/markdown">` でMarkdown版のURLが張られている。
   または `Accept: text/markdown` を付けてGETすると、Cloudflare側のTransform RuleがHTMLをMarkdownへ書き換えて返す。
 - 各HTMLページには `WebSite`/`Person` (固定ページ) または `BlogPosting` (記事) のJSON-LDが埋め込まれている。
-- サイト内検索はPagefindのインデックス、またはページに登録されたWebMCPツール `search_blog` から呼べる。
+- サイト内検索は `/search-index.json` のBM25インデックス、またはページに登録されたWebMCPツール `search_blog` から呼べる。
 - 存在しないパスは404を返す。`Accept: text/markdown` ならMarkdownの、`Accept: application/json` または `/api/*` 配下ならJSON (`{"error":{"code","status","message","resolution","docs"}}`) のエラー本文になる。
 
 ## Machine-readable

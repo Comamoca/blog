@@ -56,7 +56,7 @@ src/
 │   ├── Footer.tsx        # フッター
 │   ├── PostList.tsx      # 記事一覧
 │   ├── PostCard.tsx      # 記事カード
-│   ├── Search.tsx        # 検索モーダルのシェル (PagefindUIがここに描画する)
+│   ├── Search.tsx        # 検索モーダル (入力欄 + 結果リスト)
 │   ├── Logo.tsx          # サイトロゴ
 │   └── Twemoji.tsx       # 絵文字表示
 ```
@@ -111,9 +111,10 @@ ssg/
 ├── og_metas.ts              # og.comamoca.dev 向け画像URL生成
 ├── feed.ts                   # RSS/JSON Feed生成、git履歴からの日付合成
 ├── static-assets.ts          # img/public/well-known の配信
-├── pagefind.ts                # distのHTMLをPagefind Node APIで索引
-├── pagefind-client.ts           # PagefindUI初期化スクリプト
-├── run-pagefind.ts                # `vp build` 後に実行するエントリ
+├── search.ts                  # orgソースからBM25索引を生成 (@ox-content/napi)
+├── search-client.ts             # 検索モーダルのUIスクリプト
+├── search-dev.ts                  # devサーバーへ索引とランタイムを配信
+├── run-search.ts                   # `vp build` 後に実行するエントリ
 └── pages/                          # 一覧・静的ページの表示コンポーネント
     ├── HomePage.tsx
     ├── AllPage.tsx            # ページ送りUIが独自 (前へ/後へ + 番号)
@@ -210,14 +211,19 @@ scripts/
 
 ### Search Integration
 
-Pagefind続投 (ox-content内蔵BM25は不採用。比較の詳細は
-`.kiro/specs/ox-content-migration/design.md`)。
+ox-content (Rustコア) のBM25。索引生成だけ自前で持ち、スコアリングと
+クライアントランタイムはox-content本体のものを使う。
 
-1. **ビルド後** → `bun run build` が `vp build` の後段で `ssg/run-pagefind.ts`
-   を実行し、`dist/**/*.html` を索引する (`rootSelector: "main"`
-   のため一覧ページは索引対象外、旧Lume時代と 同じ挙動)
-2. **クライアント** → `ssg/pagefind-client.ts` の初期化スクリプトが
-   `main.tsx`/`post.tsx` 共通で `#search` に `PagefindUI` を描画する
+1. **索引生成** → `ssg/search.ts` が org ソースから検索文書を組み立て、
+   `@ox-content/napi` の `buildSearchIndex(documents)` で索引JSONにする
+   (記事のみ。一覧ページ・固定ページは索引対象外)
+2. **ビルド後** → `bun run build` が `vp build` の後段で `ssg/run-search.ts` を
+   実行し、`dist/search-index.json` と `dist/search/ox-search.js` を書き出す
+3. **dev** → `ssg/search-dev.ts` が同じ2つのURLをミドルウェアから配信する
+   (下書きも含む)。Pagefind時代と違いdevでも検索が使える
+4. **クライアント** → `ssg/search-client.ts` のUIスクリプトが
+   `main.tsx`/`post.tsx` 共通で `#search-input` / `#search-results` を配線し、
+   初回入力時に `/search/ox-search.js` を動的importする
 
 This structure supports efficient development, content management, and
 deployment while maintaining clear separation of concerns and scalability for

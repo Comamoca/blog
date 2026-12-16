@@ -13,7 +13,7 @@ import { readdir, readFile, stat } from "node:fs/promises";
  */
 
 const OUTPUT_DIR = process.env.BUILD_OUTPUT_DIR ?? "dist";
-const SKIP_DIRS = new Set(["pagefind", "assets", "img", "skills"]);
+const SKIP_DIRS = new Set(["search", "assets", "img", "skills"]);
 const SITE_ORIGIN = "https://comamoca.dev";
 
 /**

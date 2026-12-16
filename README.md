@@ -90,7 +90,7 @@ nix fmt     # formatting
   Vite+ custom host
 - TailwindCSS v4 + DaisyUI v5
 - org-mode content pipeline (uniorg + Shiki)
-- Pagefind for client-side search
+- ox-content's BM25 client-side search
 - Cloudflare Pages for hosting, a Cloudflare Worker for OG images
 
 ## 📜 License

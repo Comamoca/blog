@@ -18,7 +18,7 @@ for the full content index and navigation.
 - [sitemap.md](https://comamoca.dev/sitemap.md) lists every article with its
   title and description; [sitemap.xml](https://comamoca.dev/sitemap.xml) is the
   URL-only XML equivalent.
-- Site search is available via Pagefind, or the WebMCP tool `search_blog`
+- Site search is available via the BM25 index at `/search-index.json`, or the WebMCP tool `search_blog`
   registered on each page.
 
 ## Working with the source code

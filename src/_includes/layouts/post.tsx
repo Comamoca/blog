@@ -5,7 +5,7 @@ import Footer from "../../_components/Footer.tsx";
 import { format, parse } from "date-fns";
 import ja from "date-fns/locale/ja";
 import { SITE_DESCRIPTION, SITE_URL, TWITTER_USERNAME } from "../../consts.ts";
-import { PAGEFIND_INIT_SCRIPT } from "../../../ssg/pagefind-client.ts";
+import { SEARCH_INIT_SCRIPT } from "../../../ssg/search-client.ts";
 import { markdownUrlFor } from "../../../ssg/markdown-path.ts";
 import { WEBMCP_SCRIPT } from "../../../ssg/webmcp-client.ts";
 import { postJsonLd } from "../../../ssg/json-ld.ts";
@@ -133,8 +133,7 @@ export default function (data: PostLayoutData) {
           </div>
         </main>
         <Footer />
-        <script src="/pagefind/pagefind-ui.js" data-cfasync="false"></script>
-        <script data-cfasync="false">{raw(PAGEFIND_INIT_SCRIPT)}</script>
+        <script data-cfasync="false">{raw(SEARCH_INIT_SCRIPT)}</script>
         <script data-cfasync="false">{raw(WEBMCP_SCRIPT)}</script>
       </body>
     </html>

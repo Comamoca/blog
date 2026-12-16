@@ -7,7 +7,7 @@ import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { htmlToMarkdown } from "./markdown.ts";
 
-const SKIP_DIRS = new Set(["pagefind", "assets", "img"]);
+const SKIP_DIRS = new Set(["search", "assets", "img"]);
 
 async function listHtmlFiles(dir: string): Promise<string[]> {
   const out: string[] = [];

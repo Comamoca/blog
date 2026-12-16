@@ -20,4 +20,4 @@ description: comamoca.dev (Comamoca の個人ブログ) の記事を探して読
 
 ## サイト内検索
 
-- ブラウザ上では Pagefind (`/pagefind/pagefind.js`) で全文検索できる。
+- ブラウザ上では ox-content のBM25ランタイム (`/search/ox-search.js`) で全文検索できる。索引は `/search-index.json`。

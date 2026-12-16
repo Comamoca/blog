@@ -18,11 +18,12 @@
 - **Styling**: TailwindCSS v4 (`@tailwindcss/vite`) + DaisyUI v5
 - **Typography**: Noto Sans CJK / さわらびゴシック for Japanese character
   support
-- **Search**: Pagefind継続で実装済み。`ssg/pagefind.ts` が `bun run build`
-  の後段 (`ssg/run-pagefind.ts`) でdist以下のHTMLを索引する。UIは
-  `src/_components/Search.tsx` + `ssg/pagefind-client.ts`
-  (PagefindUIの初期化)。ox-content内蔵BM25は不採用
-  (`.kiro/specs/ox-content-migration/design.md` 参照)
+- **Search**: ox-content のBM25。索引生成だけ自前で持つ (`ssg/search.ts` が
+  orgソースから `@ox-content/napi` の `buildSearchIndex(documents)` を呼ぶ。
+  プラグイン同梱の索引生成はMarkdown専用でorgを拾えないため `search: false`)。
+  `bun run build` の後段 (`ssg/run-search.ts`) が `dist/search-index.json` と
+  `dist/search/ox-search.js` を書き、devでは `ssg/search-dev.ts` が同じURLを
+  配信する。UIは `src/_components/Search.tsx` + `ssg/search-client.ts` の自前実装
 - **Language**: TypeScript
 
 ## Backend & Build System

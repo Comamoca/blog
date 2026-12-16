@@ -35,7 +35,7 @@ features
   Cloudflare Pagesへのデモデプロイと実機確認まで完了。mainへのマージ待ち)
 - `org-mode-migration` - 記事・Markdownテンプレート・ビルドシステム・Emacs統合を
   Markdownからorg-modeへ移行する。ox-content custom-hostの`render()`接続点に
-  uniorgパイプラインを追加し、URL互換・レイアウト・feed・Pagefindを維持する
+  uniorgパイプラインを追加し、URL互換・レイアウト・feed・検索を維持する
   (Phase: tasks-generated)
 
 ## Development Guidelines
@@ -120,7 +120,7 @@ This is a personal blog built with
 via a Vite custom-host), using TailwindCSS, DaisyUI, and TypeScript. The blog
 supports bilingual content (Japanese/English) and includes RSS feeds, OG image
 generation (delegated to a separate Cloudflare Worker, `og/`), and
-Pagefind-based client-side search.
+ox-content's BM25 client-side search.
 
 The site was migrated from Lume (a Deno SSG) to ox-content; see
 `.kiro/specs/ox-content-migration/design.md` for the full rationale and
@@ -201,7 +201,7 @@ src/
 │   ├── Header.tsx       # Main site header with navigation
 │   ├── PostList.tsx     # Blog post listing component
 │   ├── PostCard.tsx     # Individual post preview card
-│   ├── Search.tsx       # Pagefind search modal shell
+│   ├── Search.tsx       # 検索モーダル (入力欄 + 結果リスト)
 │   ├── Footer.tsx       # Footer component
 │   ├── Logo.tsx         # Site logo
 │   └── Twemoji.tsx      # Twemoji component
@@ -224,9 +224,10 @@ ssg/                     # ox-content build logic (ported from plugins/)
 ├── og_metas.ts              # og.comamoca.dev image URL generation
 ├── feed.ts                   # RSS/JSON Feed, git-history-based dates
 ├── static-assets.ts           # Serves img/public/well-known
-├── pagefind.ts                 # Indexes dist/ HTML via Pagefind's Node API
-├── pagefind-client.ts           # PagefindUI init script (main.tsx/post.tsx)
-├── run-pagefind.ts                # Entry point run after `vp build`
+├── search.ts                   # BM25索引生成 (org→JsSearchDocument→napi)
+├── search-client.ts             # 検索モーダルのUIスクリプト (main.tsx/post.tsx)
+├── search-dev.ts                 # devサーバーへ索引とランタイムを配信
+├── run-search.ts                  # Entry point run after `vp build`
 └── pages/                          # All/Tech/Diary/Me/Info/Hub/NotFound
 
 host.ts                 # All route definitions (custom-host)
@@ -296,7 +297,7 @@ component as props.
 
 `src/blog/` のファイルが公開記事のソースになるかは `ssg/posts.ts` の
 `isPostSource()` が決める。記事として扱うのは org のみで、次は URL も
-Pagefind の索引も作らない:
+検索インデックスにも入らない:
 
 - `flycheck_*`: Emacs flycheck の一時ファイル (`.gitignore` 済み)
 - `*.nop`: 意図的に無効化した記事 (`2024-10-26-diary.md.nop` など)
@@ -309,7 +310,7 @@ Pagefind の索引も作らない:
 (=`vp dev`) のときだけ下書きを拾うことで制御している。
 
 下書きは本番成果物のどこにも現れない: 記事ページ・一覧ページ・RSS/JSON Feed・
-sitemap・Pagefind のインデックスすべてで除外される (`tests/` に回帰テストが
+sitemap・検索インデックスすべてで除外される (`tests/` に回帰テストが
 ある)。下書きの状態で `#+DRAFT:` を外せば、dev のホットリロードで公開状態に
 切り替わる。
 
@@ -381,25 +382,37 @@ sitemap・Pagefind のインデックスすべてで除外される (`tests/` �
 
 ### Search Functionality
 
-Pagefind, continued from the pre-migration Lume setup (ox-content's own built-in
-BM25 search was evaluated and rejected — see
-`.kiro/specs/ox-content-migration/design.md` for the comparison). Unlike the
-rest of the build, this runs as a **separate step after** `vp build`, not as a
-Vite plugin hook:
+ox-content (Rustコア) のBM25検索を使う。Pagefindからの移行済み。索引生成だけ
+自前で持ち、スコアリング・スニペット生成・クライアントランタイムはox-content
+本体のものをそのまま使う:
 
-- `ssg/pagefind.ts` walks `dist/**/*.html` and builds the index via Pagefind's
-  Node API (`createIndex` → `addHTMLFile` → `writeFiles`)
-- `ssg/run-pagefind.ts` is the entry point; `package.json`'s `build` script
-  chains it after `vp build` (`vp build && node ... run-pagefind.ts`). A
-  `closeBundle` Vite plugin hook was tried first but fired _before_
-  `oxContentCustomHost`'s own output-writing hook, so plugin-array ordering
-  can't be relied on here — a shell `&&` guarantees the order instead
-- `ssg/pagefind-client.ts` holds the `PagefindUI` init script, shared by
-  `main.tsx` and `post.tsx`. It must be inserted via `raw()`, not as a plain JSX
-  text child — the JSX runtime HTML-escapes text children even inside
-  `<script>`, which silently breaks the embedded JS (`"` becomes `&quot;`)
-- Only runs in production builds; `dev` has no search index, matching the
-  dev-speed tradeoff documented for the other whole-site plugins
+- `ssg/search.ts` が orgソースから `JsSearchDocument` を組み立て、
+  `@ox-content/napi` の `buildSearchIndex(documents)` で索引JSONへ直列化する。
+  プラグイン同梱の検索 (`vite.config.ts` の `search: false`) を使わないのは、
+  `buildSearchIndexFromDirectory()` が **Markdown専用** で org記事しか無い
+  このブログでは索引が空になるため。`extensions` に `.org` を足す案は
+  ルーティングやcollectionsまで巻き込むので採らない
+- 本文はorgソースから直接起こす (HTMLへレンダリングし直さない)。見出しは
+  Heading(×5)、`#+begin_src` の中身は Code(×0.5)、タイトルは Title(×10) と
+  フィールド別に重み付けされる
+- `ssg/run-search.ts` がビルド後段のエントリポイント。`package.json` の
+  `build` が `vp build` の後に直列実行し (`vp build && node ... run-search.ts`)、
+  `dist/search-index.json` (約3.4MB・gzip 約640KB) と
+  `dist/search/ox-search.js` (BM25ランタイム) を書き出す。`closeBundle` にしない
+  のはPagefind時代と同じ理由で、`oxContentCustomHost` の出力書き出しより先に
+  発火してしまい順序を保証できないため
+- `ssg/search-dev.ts` は `vp dev` だけで動くプラグインで、同じ2つのURLを
+  ミドルウェアから配信する。**devでも検索が使える** (Pagefind時代は本番ビルド
+  のみ)。devの索引には下書き (`#+DRAFT: true`) も含める
+- `ssg/search-client.ts` が検索モーダルのUI (入力・結果リスト・ハイライト) を
+  持つ。ox-content側に PagefindUI 相当の既製UIが無いため自前実装。`main.tsx` と
+  `post.tsx` から `raw()` で挿入する — 素のJSXテキスト子要素にすると
+  `<script>` の中でもHTMLエスケープされ、埋め込んだJSが壊れる (`"` → `&quot;`)
+- BM25本体 (`/search/ox-search.js`) は初回入力時に動的importされ、索引のfetchは
+  さらにその中で遅延して起きる。検索を開くまでネットワークは使わない
+- 日本語はCJK1文字ずつのunigramトークンとして索引される (形態素解析もバイグラム
+  も無い)。タイトル一致は強いが、本文中心のクエリでは語の隣接を見ないぶん
+  ノイズが混じる
 
 ### Agent Readiness
 

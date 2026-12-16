@@ -1,12 +1,12 @@
 /**
  * WebMCP: ブラウザ内のエージェントにサイト内検索をツールとして公開する。
- * navigator.modelContext が無い環境では何もしない。検索はPagefind (本番ビルドのみ生成)。
+ * navigator.modelContext が無い環境では何もしない。検索は ox-content のBM25ランタイム (ssg/search.ts)。
  */
 export const WEBMCP_SCRIPT = `
 (function () {
   var mc = (navigator && navigator.modelContext) || (document && document.modelContext);
   if (!mc || typeof mc.registerTool !== 'function') return;
-  var pagefind;
+  var runtime;
   mc.registerTool({
     name: 'search_blog',
     description: 'comamoca.dev の記事を全文検索し、一致した記事のURL・タイトル・抜粋を返す。',
@@ -16,10 +16,9 @@ export const WEBMCP_SCRIPT = `
       required: ['query']
     },
     execute: async function (args) {
-      pagefind = pagefind || await import('/pagefind/pagefind.js');
-      var search = await pagefind.search(args.query);
-      var results = await Promise.all(search.results.slice(0, 10).map(function (r) { return r.data(); }));
-      var items = results.map(function (d) { return { url: d.url, title: d.meta && d.meta.title, excerpt: d.excerpt }; });
+      runtime = runtime || await import('/search/ox-search.js');
+      var results = await runtime.search(args.query, { limit: 10 });
+      var items = results.map(function (r) { return { url: r.url, title: r.title, excerpt: r.snippet }; });
       return { content: [{ type: 'text', text: JSON.stringify(items) }] };
     }
   });

@@ -11,7 +11,7 @@ export default function McpPage() {
         各ページに <a href="https://github.com/webmachinelearning/webmcp">WebMCP</a> のツールとして{" "}
         <code>search_blog</code> を登録しています。
         <code>navigator.modelContext.registerTool</code> に対応したブラウザ内エージェントから、
-        サイト内検索 (Pagefindのインデックス) を直接呼び出せます。
+        サイト内検索 (ox-contentのBM25インデックス) を直接呼び出せます。
       </p>
       <ul>
         <li>

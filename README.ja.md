@@ -82,7 +82,7 @@ just open          # 既存の記事を選んで編集する (nu + fzf が必要
   Vite+ カスタムホスト
 - TailwindCSS v4 + DaisyUI v5
 - org-mode コンテンツパイプライン (uniorg + Shiki)
-- Pagefind によるクライアントサイド検索
+- ox-content のBM25によるクライアントサイド検索
 - Cloudflare Pages でホスティング、OG画像生成は Cloudflare Worker
 
 ## 📜 ライセンス

@@ -2,6 +2,7 @@ import { defineConfig, lazyPlugins } from "vite-plus";
 import { oxContentCustomHost } from "@ox-content/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import { staticAssets } from "./ssg/static-assets.ts";
+import { searchDev } from "./ssg/search-dev.ts";
 
 export default defineConfig({
   // Oxfmt/Oxlint (vp check) は採用しない。整形は Nix treefmt (`vp run fmt` と
@@ -46,11 +47,11 @@ export default defineConfig({
       oxContent: {
         srcDir: "src",
         outDir: "dist",
-        // 検索はPagefind続投で決定 (task 7.1)。ox-content内蔵のBM25は
-        // custom-hostに配線されておらず(他フレームワーク外からの利用も非推奨)、
-        // 索引もコーパス全体を1回のリクエストで読む設計なため不採用。
-        // 無効化しておかないとルートごとに再構築が走り474ルートで大幅に
-        // 遅くなる。
+        // 検索は ox-content のBM25を使うが、索引生成だけは自前で行うため
+        // プラグイン側の検索機能は切る。`buildSearchIndexFromDirectory()` が
+        // Markdown専用で、org記事しか無いこのブログでは索引が空になるため
+        // (詳細と接続点は ssg/search.ts)。スコアリングとクライアント
+        // ランタイムは ox-content 本体のものを使っている。
         search: false,
         // JSDoc由来のAPIドキュメント生成はこのブログでは不要
         docs: false,
@@ -69,5 +70,6 @@ export default defineConfig({
       ssrStylesheets: { modules: ["/src/_includes/layouts/post.tsx"] },
     }),
     staticAssets(),
+    searchDev(),
   ]),
 });
