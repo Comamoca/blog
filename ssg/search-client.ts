@@ -15,6 +15,8 @@ import { SEARCH_RUNTIME_OPTIONS, SEARCH_RUNTIME_URL } from "./search.ts";
 export const SEARCH_INIT_SCRIPT = `
 (function () {
   var INPUT_ID = 'search-input';
+  var FIELD_ID = 'search-field';
+  var CLEAR_ID = 'search-clear';
   var RESULTS_ID = 'search-results';
   var STATUS_ID = 'search-status';
   var MODAL_ID = 'search_modal';
@@ -80,12 +82,22 @@ export const SEARCH_INIT_SCRIPT = `
     list.innerHTML = html;
   }
 
+  function clearResults() {
+    var list = document.getElementById(RESULTS_ID);
+    if (list) list.innerHTML = '';
+    setStatus('');
+  }
+
+  /** 入力が空のあいだはクリアボタンを押せなくする。 */
+  function syncClearButton(input) {
+    var clear = document.getElementById(CLEAR_ID);
+    if (clear) clear.disabled = input.value.length === 0;
+  }
+
   async function runSearch(query) {
     var current = ++generation;
     if (query.trim().length === 0) {
-      var list = document.getElementById(RESULTS_ID);
-      if (list) list.innerHTML = '';
-      setStatus('');
+      clearResults();
       return;
     }
 
@@ -110,11 +122,52 @@ export const SEARCH_INIT_SCRIPT = `
     if (!input || input.dataset.searchBound === 'true') return;
     input.dataset.searchBound = 'true';
 
+    /** デバウンスを待たずに即検索する (Enter)。 */
+    function searchNow() {
+      if (timer) clearTimeout(timer);
+      timer = null;
+      runSearch(input.value);
+    }
+
     input.addEventListener('input', function () {
       var query = input.value;
+      syncClearButton(input);
       if (timer) clearTimeout(timer);
       timer = setTimeout(function () { runSearch(query); }, DEBOUNCE_MS);
     });
+
+    input.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      searchNow();
+    });
+
+    var clear = document.getElementById(CLEAR_ID);
+    if (clear) {
+      clear.addEventListener('click', function () {
+        if (timer) clearTimeout(timer);
+        timer = null;
+        // 飛んでいる検索の結果で空の一覧を上書きさせない
+        generation++;
+        input.value = '';
+        syncClearButton(input);
+        clearResults();
+        input.focus();
+      });
+    }
+
+    // .input を label ではなく div で組んでいるぶん、枠内の余白を踏んだときの
+    // フォーカス送り (label の既定動作) をここで補う
+    var field = document.getElementById(FIELD_ID);
+    if (field) {
+      field.addEventListener('mousedown', function (event) {
+        if (event.target !== field) return;
+        event.preventDefault();
+        input.focus();
+      });
+    }
+
+    syncClearButton(input);
 
     // モーダルを開いたら入力欄へフォーカスする (daisyUIのcheckbox制御)
     var toggle = document.getElementById(MODAL_ID);

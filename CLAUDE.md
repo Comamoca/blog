@@ -201,7 +201,7 @@ src/
 │   ├── Header.tsx       # Main site header with navigation
 │   ├── PostList.tsx     # Blog post listing component
 │   ├── PostCard.tsx     # Individual post preview card
-│   ├── Search.tsx       # 検索モーダル (入力欄 + 結果リスト)
+│   ├── Search.tsx       # 検索モーダル (入力欄 + クリアボタン + 結果リスト)
 │   ├── Footer.tsx       # Footer component
 │   ├── Logo.tsx         # Site logo
 │   └── Twemoji.tsx      # Twemoji component
@@ -404,8 +404,10 @@ ox-content (Rustコア) のBM25検索を使う。Pagefindからの移行済み�
 - `ssg/search-dev.ts` は `vp dev` だけで動くプラグインで、同じ2つのURLを
   ミドルウェアから配信する。**devでも検索が使える** (Pagefind時代は本番ビルド
   のみ)。devの索引には下書き (`#+DRAFT: true`) も含める
-- `ssg/search-client.ts` が検索モーダルのUI (入力・結果リスト・ハイライト) を
-  持つ。ox-content側に PagefindUI 相当の既製UIが無いため自前実装。`main.tsx` と
+- `ssg/search-client.ts` が検索モーダルのUI (入力・クリアボタン・結果リスト・
+  ハイライト) を持つ。ox-content側に PagefindUI 相当の既製UIが無いため自前実装
+  (正確には既定テーマ内にUIはあるが、`generateSsgHtml()` の出力に埋め込まれる
+  だけで部品としてexportされていない)。`main.tsx` と
   `post.tsx` から `raw()` で挿入する — 素のJSXテキスト子要素にすると
   `<script>` の中でもHTMLエスケープされ、埋め込んだJSが壊れる (`"` → `&quot;`)
 - BM25本体 (`/search/ox-search.js`) は初回入力時に動的importされ、索引のfetchは
