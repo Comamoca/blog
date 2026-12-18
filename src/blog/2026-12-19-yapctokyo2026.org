@@ -1,0 +1,77 @@
+#+TITLE: YAPC::Tokyo2026でスタッフ&登壇してきた
+#+DESCRIPTION: 最後のYAPCで登壇できて良かった…
+#+DATE: [2026-12-19 Mon]
+#+FILETAGS: :
+#+EMOJI: 🦊
+#+DRAFT: false
+
+YAPC::Tokyo 2026でスタッフと登壇をしてきたので、その話を書いていきます。
+
+** YAPCと僕
+
+YAPC自体は昨年のYAPC::Fukuokaから参加しています。
+この時は現地スタッフとして参加したんですが、始めての遠征、始めての飛行機[fn:1]、始めてのカンファレンススタッフと沢山の初めてを経験したカンファレンスでした。
+また、連番でライブに行くくらい仲の良い友人氏とはYAPC::Fukuokaで知り合えたので、その点でも思い入れの深いカンファレンスでした。
+
+https://comamoca.dev/blog/2025-11-18-yapcfukuoka2025/
+
+YAPCが他のカンファレンスと一線を画しているなと思っているのは、様々な背景を持つエンジニアが一同に会してギークな話ができる場を提供しているところだと思っています。
+似ているカンファレンスとして[[https://fp-matsuri.org/][関数型まつり]]がありますが、YAPCはジャンルごった煮でこれをやっている感じがありますね。
+
+** 登壇した
+
+YAPCではErlang/OTPをAI Agent基盤として再解釈するという話をしました。
+直前まで緊張で瀕死だったんですけど、マイク握ったらめちゃくちゃ元気になっちゃって「Elixirは難しくなぁい！」とか叫んでました。
+話しきれなかったところとかもあったのでちゃんと補足記事とかも書きたいところ。
+
+#+begin_export html
+<blockquote class="twitter-tweet"><p lang="ja" dir="ltr">Track Bは、こまもかさん（@Comamoca_）による「AIエージェント実行基盤としてのErlang/OTP」です。#yapcjapanB #yapcjapan https://t.co/2cdZ9KCpcF</p>&mdash; yapcjapan (@yapcjapan) <a href="https://x.com/yapcjapan/status/2126587057535652247?ref_src=twsrc%5Etfw">November 28, 2026</a></blockquote>
+<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+#+end_export
+
+登壇の経緯について、この内容自体は大吉祥寺.pmで話そうとしたんですが、ライブがガッツリ被っていたのでどうしようかと考えていた折にYAPCでプロポーザルとして出したという背景があったりします。
+
+https://comamoca.dev/blog/2026-05-08-missing-dai-kichijoji-pm/
+
+日本で堂々とErlangについて話せるカンファレンスがそこまでないので、YAPCは貴重なカンファレンスだったなぁと思っています。
+余談ですが、画像左にある謎のぬいぐるみはふわふぇいすで、登壇前日にふわふぇいすを持って登壇する宣言を勝手にしたという経緯があります。
+
+https://shop.asobistore.jp/products/detail/240066-5_sc-c009-00-00
+
+#+begin_export html
+<blockquote class="twitter-tweet"><p lang="ja" dir="ltr">明日ふわふぇいす持って登壇する宣言をしてみる</p>&mdash; こまもか🦊 (@Comamoca_) <a href="https://x.com/Comamoca_/status/2126333815765545271?ref_src=twsrc%5Etfw">November 27, 2026</a></blockquote>
+<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+#+end_export
+
+
+** 色んな人と会えた
+実は上京してまだ丸2年立っていないんですが、東京で知り合った人方々と一同に会することができて、なんだか上京生活の一区切りだったなとか思ったりしました。
+
+特に [[https://github.com/Songmu/][Songmu]] さんとお会いできたのは良かったです。tagprめちゃお世話になってます！と直接伝えられたのは嬉しかったですね…
+今度は町田.pmとかにお邪魔してゆっくりお話したいところ。
+
+** Larry Wallさんと写真撮れた
+
+Larry Wallさんとツーショを撮らせて頂いたりもしました。
+こんなこと本当にあるんですね…
+
+#+begin_export html
+<blockquote class="twitter-tweet"><p lang="ja" dir="ltr">かほぬい with Larry Wallさん！ https://t.co/WPIkpwqg7G</p>&mdash; こまもか🦊 (@Comamoca_) <a href="https://x.com/Comamoca_/status/2126636438041280690?ref_src=twsrc%5Etfw">November 28, 2026</a></blockquote>
+<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+#+end_export
+
+
+** これからのYAPC
+JPAが主催するYAPCは今回で一区切りですが、YAPCの血は他のカンファレンスにも引き継がれていくと思うので、個人的にはそこまで悲観的じゃなかったりします。
+特に踊り場についてはあまねくカンファレンスに取り込まれていって欲しいなと思いますね。
+また、一月にこれからのYAPCを話すイベントがあるんですが、これからのことはそこで決まっていくのかなと思っています。
+
+個人的にはYamanashi Anatofuz Pachimon Conferenceをやっていきたいなと思っていますね〜
+
+#+begin_export html
+<blockquote class="twitter-tweet"><p lang="es" dir="ltr">@Comamoca_ Yamanashi Anatofuz Pachimon Conferenceでは？</p>&mdash; 高速に移動する点p（本物のpapix） (@__papix__) <a href="https://x.com/__papix__/status/2127341026390188151?ref_src=twsrc%5Etfw">November 30, 2026</a></blockquote>
+<script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+#+end_export
+
+
+[fn:1] コロナ世代なので飛行機に乗ったことがなかったんですよね… 
