@@ -192,8 +192,8 @@ importers:
         specifier: 3.15.0
         version: 3.15.0(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(rolldown@1.5.0)
       '@ox-content/vite-plugin':
-        specifier: 3.15.0
-        version: 3.15.0(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))
+        specifier: 3.16.0
+        version: 3.16.0(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))
       '@shikijs/rehype':
         specifier: ^4.0.0
         version: 4.6.1
@@ -650,8 +650,8 @@ packages:
   '@ox-content/unplugin@3.15.0':
     resolution: {integrity: sha512-RSzzeeTm5rHvvWf2hH1oEPTTDzKxL3BYxnxtUIyFS6edIA1hXXKOFSakgC4k+EGTzu5uLSatrqwGz6kQZxWNDg==}
 
-  '@ox-content/vite-plugin@3.15.0':
-    resolution: {integrity: sha512-eH8V1pxi1FnhzlgGlRBlM3XFDFk6JKyAirbAvyS9nJK2SYiLPnVHgJr3AzRxd7dgC5aEUyOD6gxtGW8zZWpfVQ==}
+  '@ox-content/vite-plugin@3.16.0':
+    resolution: {integrity: sha512-frgId1ETe097UwzzhsyIxprfMxk3lQZsqpLlVWV24zoPETh13sS/uDHysFg2zhIMX7Bo/rnspTCQ68ryOmQObw==}
     hasBin: true
     peerDependencies:
       '@solidjs/compiler': ^2.0.0-rc.9
@@ -3791,13 +3791,13 @@ snapshots:
       - vite
       - webpack
 
-  '@ox-content/vite-plugin@3.15.0(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))':
+  '@ox-content/vite-plugin@3.16.0(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))':
     dependencies:
       '@cspell/dict-de-de': 4.1.3
       '@cspell/dict-en_us': 4.4.43
       '@cspell/dict-fr-fr': 2.3.2
       '@cspell/dict-pl_pl': 3.0.8
-      '@ox-content/napi': 3.15.0
+      '@ox-content/napi': 3.16.0
       '@pierre/highlights': 0.5.1
       '@resvg/resvg-js': 2.6.2
       '@standard-schema/spec': 1.1.0
