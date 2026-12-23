@@ -189,8 +189,8 @@ importers:
         specifier: 3.16.0
         version: 3.16.0
       '@ox-content/unplugin':
-        specifier: 3.16.0
-        version: 3.16.0(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(rolldown@1.5.0)
+        specifier: 3.16.4
+        version: 3.16.4(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(rolldown@1.5.0)
       '@ox-content/vite-plugin':
         specifier: 3.16.0
         version: 3.16.0(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))
@@ -568,13 +568,29 @@ packages:
     cpu: [arm64]
     os: [darwin]
 
+  '@ox-content/binding-darwin-arm64@3.16.4':
+    resolution: {integrity: sha512-0Yjnkkx/oel7ePGpLwNzw4PN83SJjcDsoQ5pChfkBXhIe0Q8KMa3u6v8CnqRP/JQ+tcPc6Fc5RlssS3VP3/QUQ==}
+    cpu: [arm64]
+    os: [darwin]
+
   '@ox-content/binding-darwin-x64@3.16.0':
     resolution: {integrity: sha512-MHCkxVJrYoHmpBew+zGfWs3gyd3FNABsUM25h5cPp13EYx7+CfdKdU/nn9OF8DFPUdm7ZBbnUDVViDffW5ZWAg==}
     cpu: [x64]
     os: [darwin]
 
+  '@ox-content/binding-darwin-x64@3.16.4':
+    resolution: {integrity: sha512-vsthCqHAkmELSHHmnwv/X8cDckncR/VlkUsKP8/5oat5zGj4oO0NPphpg4qpwjUvkKpHsgi+JStSYuCO6Cf8PA==}
+    cpu: [x64]
+    os: [darwin]
+
   '@ox-content/binding-linux-arm64-gnu@3.16.0':
     resolution: {integrity: sha512-4yVEvzLsp49PKFtdSV5YPts+SVHUKRGWCMZHaRUqgOZV9GteDY15TLwNM2Smp3jPTVS64x9r5oUQzp7WafEa/A==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@ox-content/binding-linux-arm64-gnu@3.16.4':
+    resolution: {integrity: sha512-KAUDZCbzydzVjfyYVrs8UkvSXHv6FyteI1t/N+IY/e90CW8FUpez02sKlJV17ITETbwGGKlYh0cDBeVukdY3cw==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
@@ -585,8 +601,20 @@ packages:
     os: [linux]
     libc: [musl]
 
+  '@ox-content/binding-linux-arm64-musl@3.16.4':
+    resolution: {integrity: sha512-4E+Uryq80zgLanrvSii+7+m+BC+M9ktDMxoWkLc4dilX54+9XEkyB+Vsw/Li3rv8MjeKei6CdR7dALpvz5nr7Q==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
   '@ox-content/binding-linux-x64-gnu@3.16.0':
     resolution: {integrity: sha512-hgj285D5DhaiLVpfCXaFMDZyvC4DhZAJ0PRx9MG9ce/8fKKRxeUIf/BzYiV8R6TOncnPa5O3cQw4zNnQNSeIug==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@ox-content/binding-linux-x64-gnu@3.16.4':
+    resolution: {integrity: sha512-37Yz0TXm/y55/Lu8TrIUT5MwWwnkHMp6BqUCR0A50+YeSLG0Lth9ocj5Xs+U+EcoLPlWjIimXAy9wzWoUM4DRg==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
@@ -597,16 +625,30 @@ packages:
     os: [linux]
     libc: [musl]
 
+  '@ox-content/binding-linux-x64-musl@3.16.4':
+    resolution: {integrity: sha512-6krEkbPItRgHL5/kUkR2P74pWWp599C4rzq1IiTF6KNup3n/Br5KMS/hPKtlHLqMHCRi78veKf36qWb/tVDOKQ==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
   '@ox-content/binding-win32-x64-msvc@3.16.0':
     resolution: {integrity: sha512-Re6yYsI0fNvZrJ0i3+CSatHxErSAM+gpCrx2IzurJmrL1hbbxulUKhw/up6GplnzTJCmYEWGB+q8jmTvDPKWSw==}
+    cpu: [x64]
+    os: [win32]
+
+  '@ox-content/binding-win32-x64-msvc@3.16.4':
+    resolution: {integrity: sha512-IIrG3jXNbysKu91WESOY+Upham7Hy/NVr4Pu0KmIXWiZDX7cKR693SktGKtb09IcxTF6TIRujKfrBqXu7aaNAQ==}
     cpu: [x64]
     os: [win32]
 
   '@ox-content/napi@3.16.0':
     resolution: {integrity: sha512-a6HoZpBkKfPH834sudNZpwV2Cb0zQ2+qITYxQx3AdCiHK657SKhzsO469hYN8TkK3YaXBF2RY2+HkFAbJO/pTQ==}
 
-  '@ox-content/unplugin@3.16.0':
-    resolution: {integrity: sha512-cuP8gJd4U2SQf6sfIwNfARieYX4OJocDRkr+Eh25NfKyUmgDh6IUjF2F5+8K93D0NH/UHFR8vB1jUS56B9rB4Q==}
+  '@ox-content/napi@3.16.4':
+    resolution: {integrity: sha512-8/+himt1Pf36lFvhIZ2GFkN+fKW0mXLAKVApsj64Scwy20cti24B28so32YG8/oVn+njWcXKSrPgJHtMndSJ8Q==}
+
+  '@ox-content/unplugin@3.16.4':
+    resolution: {integrity: sha512-nERRUFTveWuYMiYD4CyBIBr5JD9pQ+tFa7dDvvMpQfOhyL5bZdUnd3mHdpsLLNV1jrP67OCZ6UqwuTrMJOdt5Q==}
 
   '@ox-content/vite-plugin@3.16.0':
     resolution: {integrity: sha512-frgId1ETe097UwzzhsyIxprfMxk3lQZsqpLlVWV24zoPETh13sS/uDHysFg2zhIMX7Bo/rnspTCQ68ryOmQObw==}
@@ -3663,22 +3705,43 @@ snapshots:
   '@ox-content/binding-darwin-arm64@3.16.0':
     optional: true
 
+  '@ox-content/binding-darwin-arm64@3.16.4':
+    optional: true
+
   '@ox-content/binding-darwin-x64@3.16.0':
+    optional: true
+
+  '@ox-content/binding-darwin-x64@3.16.4':
     optional: true
 
   '@ox-content/binding-linux-arm64-gnu@3.16.0':
     optional: true
 
+  '@ox-content/binding-linux-arm64-gnu@3.16.4':
+    optional: true
+
   '@ox-content/binding-linux-arm64-musl@3.16.0':
+    optional: true
+
+  '@ox-content/binding-linux-arm64-musl@3.16.4':
     optional: true
 
   '@ox-content/binding-linux-x64-gnu@3.16.0':
     optional: true
 
+  '@ox-content/binding-linux-x64-gnu@3.16.4':
+    optional: true
+
   '@ox-content/binding-linux-x64-musl@3.16.0':
     optional: true
 
+  '@ox-content/binding-linux-x64-musl@3.16.4':
+    optional: true
+
   '@ox-content/binding-win32-x64-msvc@3.16.0':
+    optional: true
+
+  '@ox-content/binding-win32-x64-msvc@3.16.4':
     optional: true
 
   '@ox-content/napi@3.16.0':
@@ -3691,9 +3754,19 @@ snapshots:
       '@ox-content/binding-linux-x64-musl': 3.16.0
       '@ox-content/binding-win32-x64-msvc': 3.16.0
 
-  '@ox-content/unplugin@3.16.0(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(rolldown@1.5.0)':
+  '@ox-content/napi@3.16.4':
+    optionalDependencies:
+      '@ox-content/binding-darwin-arm64': 3.16.4
+      '@ox-content/binding-darwin-x64': 3.16.4
+      '@ox-content/binding-linux-arm64-gnu': 3.16.4
+      '@ox-content/binding-linux-arm64-musl': 3.16.4
+      '@ox-content/binding-linux-x64-gnu': 3.16.4
+      '@ox-content/binding-linux-x64-musl': 3.16.4
+      '@ox-content/binding-win32-x64-msvc': 3.16.4
+
+  '@ox-content/unplugin@3.16.4(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(rolldown@1.5.0)':
     dependencies:
-      '@ox-content/napi': 3.16.0
+      '@ox-content/napi': 3.16.4
       '@rollup/pluginutils': 5.5.1
       markdown-it: 15.0.3
       markdown-it-anchor: 10.1.0(markdown-it@15.0.3)
