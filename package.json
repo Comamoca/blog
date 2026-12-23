@@ -13,7 +13,7 @@
     "deploy-og": "cd og && npm ci && gleam build --no-print-progress && wrangler deploy"
   },
   "dependencies": {
-    "@ox-content/napi": "3.16.0",
+    "@ox-content/napi": "3.16.4",
     "@ox-content/unplugin": "3.16.0",
     "@ox-content/vite-plugin": "3.16.0",
     "@shikijs/rehype": "^4.0.0",
