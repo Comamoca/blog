@@ -244,7 +244,7 @@ importers:
         version: 1.1.0
       uniorg-parse:
         specifier: ^3.2.2
-        version: 3.2.2
+        version: 3.2.3
       uniorg-rehype:
         specifier: ^2.2.0
         version: 2.2.0
@@ -3154,8 +3154,8 @@ packages:
   uniorg-extract-keywords@1.1.0:
     resolution: {integrity: sha512-bzhCl6Xl17vpbKhbpwG9L8p9Yh4shyG5LLDAzC6vvLyFNC1/FUFrX/bNaBoCevtsmwdeYZZocv4kRtsqmhq0Yg==}
 
-  uniorg-parse@3.2.2:
-    resolution: {integrity: sha512-iNT5AtGTmDKSA9u4oNyMHt8TNh3F0sH+4xjZ+yNcX2PPcobpzOiUTt9tzIMrP1VkxdpoQW7v0DCJCpF3GiuOww==}
+  uniorg-parse@3.2.3:
+    resolution: {integrity: sha512-uETljtRFwpuBxWgxuUMXWWXFyL21kMRe8eieVOkmAAN4ksxzSOr4JbakO9fwJ/g19OwkvYMYc2zXWXeuiwTavw==}
 
   uniorg-rehype@2.2.0:
     resolution: {integrity: sha512-cdJphFD8UnKDuHn/P3aE+xXgI/O43MmDkExyecRPD9ZEw9GMB2fLOJgG3n8eoQItUYTzYkfGSY4MaKXOZwKokg==}
@@ -6239,7 +6239,7 @@ snapshots:
       unist-util-visit: 5.2.0
       vfile: 6.0.3
 
-  uniorg-parse@3.2.2:
+  uniorg-parse@3.2.3:
     dependencies:
       unified: 11.0.5
       uniorg: 1.4.0
