@@ -353,6 +353,10 @@ sitemap・検索インデックスすべてで除外される (`tests/` に回�
 - `tests/published_urls.test.ts` はビルド不要で、ソースツリーだけから公開URL
   を検証する (下書き・`.nop`・`flycheck_*` の除外、固定ページ・ページネーション
   の網羅、凍結スナップショットのURLが今も導出できること)
+- `tests/org_post_dates_test.ts` は記事の日付を検査する。URL (ファイル名) と
+  `#+DATE:` が同じ日を指すこと、`#+DATE:` が1ファイルに恰好1つあること、
+  `[YYYY-MM-DD DOW]` の曜日が日付と一致すること。`loadPosts(true)` を使うので
+  下書きも検査対象になる。正規化そのものの単体テストは `tests/org_meta_test.ts`
 
 ## Configuration Files
 

@@ -1,6 +1,6 @@
 #+TITLE: YAPC::Tokyo2026でスタッフ&登壇してきた
 #+DESCRIPTION: 最後のYAPCで登壇できて良かった…
-#+DATE: [2026-12-19 Mon]
+#+DATE: [2026-12-19 Sat]
 #+FILETAGS: :poem:conference:
 #+EMOJI: 🦊
 #+DRAFT: false
