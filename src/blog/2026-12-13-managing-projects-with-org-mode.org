@@ -1,7 +1,7 @@
 #+TITLE: org-modeで作るプロジェクトダッシュボード
 #+DESCRIPTION: org-modeでプロジェクトダッシュボードを作る方法について
 #+DATE: [2026-12-13 Sun]
-#+FILETAGS: :emacs:orgmode:
+#+FILETAGS: :tech:emacs:orgmode:
 #+EMOJI: 🦊
 #+DRAFT: false
 
