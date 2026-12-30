@@ -8,6 +8,8 @@
 
 [[https://github.com/bea4dev/ShojiWM][ShojiWM]]にペンタブレット対応を入れたので、その内容について書いていきます。
 
+https://github.com/bea4dev/ShojiWM/pull/261
+
 ** 動機
 - 最近shojiwmを使い始めて、結構気に入っていた。
 - そろそろ無職が近いのでお絵描き練習も再開してみるかな、と久々にkritaを起動してイラスト練習をしようとしたらなんかペンタブが反応しなかった。
