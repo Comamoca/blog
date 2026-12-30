@@ -5,7 +5,7 @@
 #+EMOJI: 🦊
 #+DRAFT: false
 
-「テックカンファレンスに行こう」の続編的な記事、それと [[https://x.com/syakushinineko][@syakushinineko]] さんへのアンサーブログでもあります。
+「[[https://comamoca.dev/blog/2026-05-30-students-should-volunteer-as-conference-staff/][テックカンファレンスに行こう]]」の続編的な記事、それと [[https://x.com/syakushinineko][@syakushinineko]] さんへのアンサーブログでもあります。
 と言ってもこの記事を書くちょっと前に会って飲んでいるので、その時話した内容と話しそびれた内容を書くとします。
 
 ** 件の記事を読んだ時の感想
