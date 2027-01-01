@@ -1,7 +1,7 @@
 /**
  * org 記事のレンダリングパイプライン。
  *
- * unified で org → orgast (uniorg-parse) → hast (uniorg-rehype) → 生HTML
+ * unified で org → orgast (uniorg-parse) → hast (uniorg-rehype、数式は math.ts) → 生HTML
  * (rehype-raw) → コードハイライト (shiki, catppuccin-mocha) → リンクカード
  * (linkcardRehype) → 画像属性の正規化 (imageAttrNormalize) → 脚注正規化
  * (footnoteNormalize) → HTML 文字列、の順に処理し、
@@ -10,13 +10,14 @@
  */
 import { unified } from "unified";
 import uniorgParse from "uniorg-parse";
-import uniorgRehype from "uniorg-rehype";
+import uniorgRehype, { type Options as UniorgRehypeOptions } from "uniorg-rehype";
 import rehypeRaw from "rehype-raw";
 import rehypeStringify from "rehype-stringify";
 
 import { shiki, SHIKI_OPTIONS } from "./highlight.ts";
 import linkcardRehype from "./linkcard-rehype.ts";
 import { footnotePost } from "./footnote.ts";
+import { mathHandlers, type MathOutput } from "./math.ts";
 
 // uniorg-rehype が生成する HAST を、このモジュールが操作する範囲だけを表す
 // 最小の構造型。`hast` / `@types/hast` パッケージは Deno テストから型解決でき
@@ -250,11 +251,17 @@ export function escapeHeadlinesInBlocks(source: string): string {
 // (ネットワーク越しのOGP取得を伴うため)。
 const DISABLE_LINKCARD = process.env.DISABLE_LINKCARD !== undefined;
 
-export async function renderOrg(source: string, file: string): Promise<{ html: string }> {
+export async function renderOrg(
+  source: string,
+  file: string,
+  { math = "htmlAndMathml" }: { math?: MathOutput } = {},
+): Promise<{ html: string }> {
   try {
     const processor = unified()
       .use(uniorgParse, { useSubSuperscripts: false })
-      .use(uniorgRehype)
+      .use(uniorgRehype, {
+        handlers: mathHandlers(file, math) as UniorgRehypeOptions["handlers"],
+      })
       .use(rehypeRaw)
       .use(shiki, SHIKI_OPTIONS);
     if (!DISABLE_LINKCARD) processor.use(linkcardRehype);

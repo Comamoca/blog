@@ -128,6 +128,26 @@ function flattenCardLinks(root: Element): void {
   });
 }
 
+/** KaTeX の出力を、MathML に埋め込まれた TeX ソース (`$..$`) へ戻す。 */
+function katexToTex(root: Element): void {
+  visit(root, "element", (node: Element) => {
+    const classes = node.properties?.className;
+    if (!Array.isArray(classes)) return;
+    const display = classes.includes("katex-display");
+    if (!display && !classes.includes("katex")) return;
+
+    let tex = "";
+    visit(node, "element", (child: Element) => {
+      if (child.tagName === "annotation") tex = textOf(child);
+    });
+    // rehype-remark はテキスト中の改行を空白に潰すため、TeX は属性で渡す。子の
+    // テキストは、空要素とみなされて前後の空白が消えるのを防ぐために残す
+    node.properties = { tex: display ? `$$\n${tex}\n$$` : `$${tex}$` };
+    node.children = [{ type: "text", value: tex }];
+    return SKIP;
+  });
+}
+
 /** レンダリング済みページHTMLの本文 (main) をMarkdownにする */
 export async function htmlToMarkdown(html: string): Promise<string> {
   const tree = unified().use(rehypeParse).parse(html) as Root;
@@ -143,11 +163,24 @@ export async function htmlToMarkdown(html: string): Promise<string> {
   });
 
   flattenCardLinks(root);
+  katexToTex(root);
 
   const processor = unified()
-    .use(rehypeRemark)
+    .use(rehypeRemark, {
+      handlers: {
+        span: (state, node) =>
+          typeof node.properties.tex === "string"
+            ? { type: "inlineMath", value: node.properties.tex }
+            : state.all(node),
+      },
+    })
     .use(remarkGfm)
-    .use(remarkStringify, { bullet: "-", fences: true });
+    .use(remarkStringify, {
+      bullet: "-",
+      fences: true,
+      // TeX の `_` や `\` を Markdown としてエスケープせず、そのまま書き出す
+      handlers: { inlineMath: (node: { value: string }) => node.value } as never,
+    });
   const mdast = await processor.run({ type: "root", children: [root] } as Root);
   const file = processor.stringify(mdast as never);
 

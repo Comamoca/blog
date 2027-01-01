@@ -217,6 +217,7 @@ ssg/                     # ox-content build logic (ported from plugins/)
 ├── org.ts                # org→HTML pipeline (uniorg + shiki + linkcard + footnote)
 ├── org-meta.ts           # org keyword (#+TITLE: etc.) extraction for post listing
 ├── highlight.ts          # shared Shiki highlighter
+├── math.ts               # LaTeX数式のKaTeXレンダリング (uniorg-rehypeのハンドラー)
 ├── linkcard-rehype.ts     # External link card generation (HAST/rehype plugin)
 ├── linkcard.ts            # OGP card HTML helpers (shared by linkcard-rehype)
 ├── footnote.ts            # remark-gfm-compatible footnote post-processing
@@ -333,6 +334,21 @@ sitemap・検索インデックスすべてで除外される (`tests/` に回�
 - `ssg/footnote.ts` は既存のremark-gfm 互換の仕上げ処理 (バックリファレンスの
   調整) のみ担う
 - 本文中の水平線 (org の5個以上のダッシュ) と脚注の `<hr>` は独立している
+
+### 数式 (LaTeX)
+
+org の LaTeX 記法を `ssg/math.ts` がビルド時に KaTeX で HTML へ変換する。
+クライアントJSは使わない。
+
+- 文中: `\(..\)` / `$..$`、別行立て: `\[..\]` / `$$..$$` /
+  `\begin{align}..\end{align}` などの環境
+- 区切りの無いマクロ (`\foo`) は数式にせず、書かれたとおりの文字で出す
+- CSSとフォントは `src/style.css` が `katex` パッケージから読み込む。HTMLとCSSの
+  版がずれないよう、CDNのCSSは使わない
+- フィードにはCSSが届かないため、`renderOrg(..., { math: "mathml" })` でMathML
+  だけを出す。Markdown版 (`ssg/markdown.ts`) はTeXソース (`$..$`) へ戻す
+- 構文エラーの数式は、その箇所だけ赤字で出して `[math]` の警告を出す。ビルド出力
+  に残っていると `tests/org_math.test.ts` が落ち、デプロイ前に止まる
 
 ### Testing
 
