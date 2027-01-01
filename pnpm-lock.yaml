@@ -193,7 +193,7 @@ importers:
         version: 3.16.4(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(rolldown@1.5.0)
       '@ox-content/vite-plugin':
         specifier: 3.16.4
-        version: 3.16.4(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(katex@0.19.6)
+        version: 3.16.4(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(katex@0.19.8)
       '@shikijs/rehype':
         specifier: ^4.0.0
         version: 4.8.3
@@ -211,7 +211,7 @@ importers:
         version: 4.4.0
       katex:
         specifier: ^0.19.6
-        version: 0.19.6
+        version: 0.19.8
       linkedom:
         specifier: ^0.18.13
         version: 0.18.15
@@ -2508,8 +2508,8 @@ packages:
     resolution: {integrity: sha512-/B6p9eY9DX7aHBfpkHdpirDTZ5QH9xTwL9y837PWuzuv41O5jFdqNQwVQEQsimY0/iVNkwBY4+4hMfhQ7d4Dbw==}
     hasBin: true
 
-  katex@0.19.6:
-    resolution: {integrity: sha512-qGzJuAhb7s45cptNaUWwvDN2gPbsYpCcC5TfJDQGtPPCu4JJAAu15ajiBQUGbSODpgu1ZjDDPJoUEVtAONPdCw==}
+  katex@0.19.8:
+    resolution: {integrity: sha512-LxT5l41WxAVoEok9I95H12lVeGjuij85b074nPZBCSM4oHrRjPI/XELAq6PcjaAIIYPcl1skt9IvHSHxsUuh8A==}
     hasBin: true
 
   khroma@2.1.0:
@@ -3728,7 +3728,7 @@ snapshots:
       - vite
       - webpack
 
-  '@ox-content/vite-plugin@3.16.4(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(katex@0.19.6)':
+  '@ox-content/vite-plugin@3.16.4(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(katex@0.19.8)':
     dependencies:
       '@cspell/dict-de-de': 4.1.3
       '@cspell/dict-en_us': 4.4.43
@@ -3761,7 +3761,7 @@ snapshots:
       vite: '@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1)'
       yaml: 2.9.1
     optionalDependencies:
-      katex: 0.19.6
+      katex: 0.19.8
     transitivePeerDependencies:
       - bufferutil
       - csstype
@@ -5328,7 +5328,7 @@ snapshots:
     dependencies:
       commander: 15.1.0
 
-  katex@0.19.6:
+  katex@0.19.8:
     dependencies:
       commander: 15.1.0
 
