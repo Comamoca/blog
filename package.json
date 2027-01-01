@@ -23,9 +23,11 @@
     "date-fns": "4.4.0",
     "katex": "^0.19.6",
     "linkedom": "^0.18.13",
+    "rehype-autolink-headings": "^7.1.0",
     "rehype-parse": "^9.0.1",
     "rehype-raw": "^7.0.0",
     "rehype-remark": "^10.0.1",
+    "rehype-slug": "^6.0.0",
     "rehype-stringify": "^10.0.1",
     "remark-gfm": "^4.0.1",
     "remark-stringify": "^11.0.0",
@@ -39,6 +41,7 @@
     "valibot": "^1.5.0"
   },
   "devDependencies": {
+    "fast-check": "^5.0.1",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
     "vite-plus": "1.10.0"
   },

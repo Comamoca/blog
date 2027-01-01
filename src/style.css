@@ -13,6 +13,15 @@
 
 @source inline("py-3");
 
+/* Tailwind に text-autospace のユーティリティが無いため自前で定義する */
+@utility text-autospace-normal {
+  text-autospace: normal;
+}
+
+@utility text-autospace-none {
+  text-autospace: no-autospace;
+}
+
 body {
   font-family: "Sawarabi Gothic", sans-serif;
 }
@@ -59,6 +68,12 @@ span.shiki {
 }
 
 @layer base {
+  /* コードは字間が変わると桁が崩れるため自動スペースを入れない */
+  pre,
+  code {
+    @apply text-autospace-none;
+  }
+
   code {
     border-radius: var(--radius-sm);
     background-color: var(--color-slate-200);
@@ -72,4 +87,15 @@ span.shiki {
   code::after {
     content: none;
   }
+}
+
+/* 見出し先頭の `#` アンカー。typography のリンク装飾より優先させる */
+:is(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: 1rem;
+}
+
+.heading-anchor {
+  margin-right: 0.4em;
+  text-decoration: none;
+  opacity: 0.5;
 }

@@ -2,6 +2,8 @@ import "../../style.css";
 import Twemoji from "../../_components/Twemoji.tsx";
 import Header from "../../_components/Header.tsx";
 import Footer from "../../_components/Footer.tsx";
+import DiaryNav from "../../_components/DiaryNav.tsx";
+import type { AdjacentDiaries } from "../../../ssg/diary-nav.ts";
 import { format, parse } from "date-fns";
 import ja from "date-fns/locale/ja";
 import { SITE_DESCRIPTION, SITE_URL, TWITTER_USERNAME } from "../../consts.ts";
@@ -31,10 +33,13 @@ export interface PostLayoutData {
   description?: string;
   ogImage?: string;
   canonicalUrl?: string;
+  /** 日報のみ。前後の日報へのリンク */
+  diaryNav?: AdjacentDiaries;
 }
 
 export default function (data: PostLayoutData) {
-  const { title, children, pubDate, emoji, styles, description, ogImage, canonicalUrl } = data;
+  const { title, children, pubDate, emoji, styles, description, ogImage, canonicalUrl, diaryNav } =
+    data;
 
   const npub = "npub1f0xqy2qs5lhl2u035qszfne6sdw8jkh3px6we2c3u3gxy2v3g8tsvkn2qr";
 
@@ -82,7 +87,7 @@ export default function (data: PostLayoutData) {
           </>
         ) : null}
       </head>
-      <body>
+      <body className="text-autospace-normal">
         <Header />
         <main>
           <div className="justify-center">
@@ -102,6 +107,7 @@ export default function (data: PostLayoutData) {
               <article className="max-w-xs md:max-w-3xl prose md:prose-lg prose-ul:list-disc">
                 {children}
               </article>
+              {diaryNav ? <DiaryNav {...diaryNav} /> : null}
               <hr className="w-4/6 h-1 mx-auto my-2 bg-gray-100 border-0 rounded my-10" />
               <div className="flex justify-center grid grid-cols-2 md:grid-cols-4 gap-2 py-5">
                 <a className="btn btn-sm md:btn-md" href="https://ko-fi.com/comamoca">

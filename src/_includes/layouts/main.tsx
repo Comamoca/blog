@@ -49,7 +49,7 @@ export default (data: MainLayoutData) => {
           </>
         ) : null}
       </head>
-      <body>
+      <body className="text-autospace-normal">
         <Header />
         <main id="main-content">{children}</main>
         <Footer />

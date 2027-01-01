@@ -4,7 +4,7 @@
  * unified で org → orgast (uniorg-parse) → hast (uniorg-rehype、数式は math.ts) → 生HTML
  * (rehype-raw) → コードハイライト (shiki, catppuccin-mocha) → リンクカード
  * (linkcardRehype) → 画像属性の正規化 (imageAttrNormalize) → 脚注正規化
- * (footnoteNormalize) → HTML 文字列、の順に処理し、
+ * (footnoteNormalize) → 見出しアンカー (任意) → HTML 文字列、の順に処理し、
  * 最後に既存の footnotePost (remark-gfm 互換の脚注仕上げ) を適用する。
  * ox-content の transformMarkdown は通さない (org 専用のパイプライン)。
  */
@@ -13,6 +13,8 @@ import uniorgParse from "uniorg-parse";
 import uniorgRehype, { type Options as UniorgRehypeOptions } from "uniorg-rehype";
 import rehypeRaw from "rehype-raw";
 import rehypeStringify from "rehype-stringify";
+import rehypeSlug from "rehype-slug";
+import rehypeAutolinkHeadings from "rehype-autolink-headings";
 
 import { shiki, SHIKI_OPTIONS } from "./highlight.ts";
 import linkcardRehype from "./linkcard-rehype.ts";
@@ -247,6 +249,33 @@ export function escapeHeadlinesInBlocks(source: string): string {
     .join("\n");
 }
 
+/** 読み上げラベル用の見出し文字列。脚注番号 (`<sup>`) は含めない。 */
+function headingLabel(node: HastElement): string {
+  return node.children
+    .map((child) => {
+      if (child.type === "text") return child.value;
+      if (child.type === "element" && child.tagName !== "sup") return headingLabel(child);
+      return "";
+    })
+    .join("");
+}
+
+/**
+ * 見出しの先頭に置くアンカーリンクの設定 (rehype-autolink-headings)。
+ * レベル分の `#` がマーカーとリンクを兼ねる。
+ */
+const HEADING_ANCHOR_OPTIONS = {
+  behavior: "prepend" as const,
+  properties: (heading: unknown) => ({
+    className: ["heading-anchor"],
+    ariaLabel: `「${headingLabel(heading as HastElement).trim()}」へのリンク`,
+  }),
+  content: (heading: unknown) => ({
+    type: "text" as const,
+    value: "#".repeat(Number((heading as HastElement).tagName[1])),
+  }),
+};
+
 // DISABLE_LINKCARD で linkcard プラグイン自体を外す
 // (ネットワーク越しのOGP取得を伴うため)。
 const DISABLE_LINKCARD = process.env.DISABLE_LINKCARD !== undefined;
@@ -254,7 +283,10 @@ const DISABLE_LINKCARD = process.env.DISABLE_LINKCARD !== undefined;
 export async function renderOrg(
   source: string,
   file: string,
-  { math = "htmlAndMathml" }: { math?: MathOutput } = {},
+  {
+    headingAnchors = false,
+    math = "htmlAndMathml",
+  }: { headingAnchors?: boolean; math?: MathOutput } = {},
 ): Promise<{ html: string }> {
   try {
     const processor = unified()
@@ -266,9 +298,14 @@ export async function renderOrg(
       .use(shiki, SHIKI_OPTIONS);
     if (!DISABLE_LINKCARD) processor.use(linkcardRehype);
 
+    processor.use(imageParagraphNormalize).use(footnoteNormalize);
+    // footnoteNormalize は見出しの textContent を見るため、装飾はその後に行う。
+    // id に `#` が混ざらないよう、rehypeSlug を先に適用する。
+    if (headingAnchors) {
+      processor.use(rehypeSlug).use(rehypeAutolinkHeadings, HEADING_ANCHOR_OPTIONS);
+    }
+
     const result = await processor
-      .use(imageParagraphNormalize)
-      .use(footnoteNormalize)
       .use(rehypeStringify, { allowDangerousHtml: true })
       .process(escapeHeadlinesInBlocks(source));
 
