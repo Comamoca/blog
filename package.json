@@ -13,14 +13,15 @@
     "deploy-og": "cd og && npm ci && gleam build --no-print-progress && wrangler deploy"
   },
   "dependencies": {
-    "@ox-content/napi": "3.16.0",
-    "@ox-content/unplugin": "3.16.0",
-    "@ox-content/vite-plugin": "3.16.0",
+    "@ox-content/napi": "3.16.4",
+    "@ox-content/unplugin": "3.16.4",
+    "@ox-content/vite-plugin": "3.16.4",
     "@shikijs/rehype": "^4.0.0",
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.1.16",
     "daisyui": "5.8.3",
     "date-fns": "4.4.0",
+    "katex": "^0.19.6",
     "linkedom": "^0.18.13",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-parse": "^9.0.1",

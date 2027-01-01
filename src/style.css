@@ -3,6 +3,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Sawarabi+Gothic&display=swap");
 
 @import "tailwindcss";
+@import "katex/dist/katex.min.css";
 @plugin "@tailwindcss/typography";
 /* join はサイトで未使用。`@scope` 内の先頭結合子セレクタ (`> :where(...)`) を
    lightningcss が解釈できず、ビルドのたびに警告が出るため除外する */
@@ -31,6 +32,13 @@ body {
 
 .twitter-tweet {
   @apply mx-auto;
+}
+
+/* 画面幅より長い数式は、ページ全体ではなく数式だけを横スクロールさせる。
+   左右の 2px は、KaTeX が `.vlist-t2` に付ける 2px のはみ出しを受ける余白。
+   無いと、幅に収まる数式にもスクロールバーが出る */
+.katex-display {
+  @apply overflow-x-auto overflow-y-hidden px-[2px] py-1;
 }
 
 /* `#+begin_center` ブロック (org の中央寄せ) */

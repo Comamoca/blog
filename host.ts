@@ -326,7 +326,7 @@ export const host = {
     const feedItems: FeedItem[] = await Promise.all(
       feedCandidates.slice(0, 10).map(async ({ post: p, published }) => {
         const source = await fs.readFile(p.file, "utf8");
-        const { html } = await renderOrg(source, p.file);
+        const { html } = await renderOrg(source, p.file, { math: "mathml" });
         return { title: p.title, url: p.url, contentHtml: html, published };
       }),
     );
