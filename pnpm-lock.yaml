@@ -238,7 +238,7 @@ importers:
         version: 4.3.5
       unified:
         specifier: ^11.0.5
-        version: 11.0.5
+        version: 11.0.6
       uniorg-extract-keywords:
         specifier: ^1.1.0
         version: 1.1.0
@@ -3151,8 +3151,8 @@ packages:
   unicode-trie@2.0.0:
     resolution: {integrity: sha512-x7bc76x0bm4prf1VLg79uhAzKw8DVboClSN5VxJuQ+LKDOVEW9CdH+VY7SP+vX7xCYQqzzgQpFqz15zeLvAtZQ==}
 
-  unified@11.0.5:
-    resolution: {integrity: sha512-xKvGhPWw3k84Qjh8bI3ZeJjqnyadK+GEFtazSfZv/rKeTkTjOJho6mFqh2SM96iIcZokxiOpg78GazTSg8+KHA==}
+  unified@11.0.6:
+    resolution: {integrity: sha512-lOd0yuWW8+Z9XBZBARv6Oy2ShiE6vno8aGMpDHZpoaTaaWlX1DvtkaE8y3bgxmeZQ4RBPMpN5vLNFvyO60MaaQ==}
 
   uniorg-extract-keywords@1.1.0:
     resolution: {integrity: sha512-bzhCl6Xl17vpbKhbpwG9L8p9Yh4shyG5LLDAzC6vvLyFNC1/FUFrX/bNaBoCevtsmwdeYZZocv4kRtsqmhq0Yg==}
@@ -3705,7 +3705,7 @@ snapshots:
       rehype-stringify: 10.0.1
       remark-parse: 11.0.0
       remark-rehype: 11.1.2
-      unified: 11.0.5
+      unified: 11.0.6
       unplugin: 3.7.0(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(rolldown@1.5.0)
     transitivePeerDependencies:
       - '@farmfe/core'
@@ -3750,7 +3750,7 @@ snapshots:
       satori-html: 0.3.2
       terser: 5.51.2
       typescript: 7.0.2
-      unified: 11.0.5
+      unified: 11.0.6
       vite: '@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1)'
       yaml: 2.9.1
     transitivePeerDependencies:
@@ -4034,7 +4034,7 @@ snapshots:
       '@types/hast': 3.0.5
       hast-util-to-string: 3.0.1
       shiki: 4.8.3
-      unified: 11.0.5
+      unified: 11.0.6
       unist-util-visit: 5.2.0
 
   '@shikijs/themes@4.8.3':
@@ -5982,7 +5982,7 @@ snapshots:
     dependencies:
       '@types/hast': 3.0.5
       hast-util-from-html: 2.0.3
-      unified: 11.0.5
+      unified: 11.0.6
 
   rehype-raw@7.0.0:
     dependencies:
@@ -5995,14 +5995,14 @@ snapshots:
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
       hast-util-to-mdast: 10.1.2
-      unified: 11.0.5
+      unified: 11.0.6
       vfile: 6.0.3
 
   rehype-stringify@10.0.1:
     dependencies:
       '@types/hast': 3.0.5
       hast-util-to-html: 9.0.5
-      unified: 11.0.5
+      unified: 11.0.6
 
   relateurl@0.2.7: {}
 
@@ -6013,7 +6013,7 @@ snapshots:
       micromark-extension-gfm: 3.0.0
       remark-parse: 11.0.0
       remark-stringify: 11.0.0
-      unified: 11.0.5
+      unified: 11.0.6
     transitivePeerDependencies:
       - supports-color
 
@@ -6022,7 +6022,7 @@ snapshots:
       '@types/mdast': 4.0.4
       mdast-util-from-markdown: 2.1.0
       micromark-util-types: 2.0.3
-      unified: 11.0.5
+      unified: 11.0.6
     transitivePeerDependencies:
       - supports-color
 
@@ -6031,14 +6031,14 @@ snapshots:
       '@types/hast': 3.0.5
       '@types/mdast': 4.0.4
       mdast-util-to-hast: 13.2.1
-      unified: 11.0.5
+      unified: 11.0.6
       vfile: 6.0.3
 
   remark-stringify@11.0.0:
     dependencies:
       '@types/mdast': 4.0.4
       mdast-util-to-markdown: 2.2.3
-      unified: 11.0.5
+      unified: 11.0.6
 
   resolve-from@5.0.0: {}
 
@@ -6239,7 +6239,7 @@ snapshots:
       pako: 0.2.9
       tiny-inflate: 1.0.3
 
-  unified@11.0.5:
+  unified@11.0.6:
     dependencies:
       '@types/unist': 3.0.3
       bail: 2.0.2
@@ -6251,14 +6251,14 @@ snapshots:
 
   uniorg-extract-keywords@1.1.0:
     dependencies:
-      unified: 11.0.5
+      unified: 11.0.6
       uniorg: 1.4.0
       unist-util-visit: 5.2.0
       vfile: 6.0.3
 
   uniorg-parse@3.2.2:
     dependencies:
-      unified: 11.0.5
+      unified: 11.0.6
       uniorg: 1.4.0
       unist-builder: 4.0.0
       vfile: 6.0.3
@@ -6268,7 +6268,7 @@ snapshots:
     dependencies:
       '@types/hast': 3.0.5
       hastscript: 9.0.1
-      unified: 11.0.5
+      unified: 11.0.6
       uniorg: 1.4.0
       unist-builder: 4.0.0
 
