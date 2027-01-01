@@ -14,6 +14,7 @@ import { raw, renderToString } from "@ox-content/vite-plugin";
 
 import { renderOrg } from "./ssg/org.ts";
 import { buildOgImageUrl } from "./ssg/og_metas.ts";
+import { adjacentDiaries } from "./ssg/diary-nav.ts";
 import { BLOG_DIR, PAGE_SIZE, REPO_ROOT, loadPosts, type Post } from "./ssg/posts.ts";
 import {
   combineDate,
@@ -94,7 +95,11 @@ export const host = {
       title: p.title,
       description: p.description,
       inputPath: p.file,
-      dependencies: [{ path: p.relFile, kind: "file" as const }],
+      // 日報は前後リンクを持つので、日報の追加・削除も dev に反映させる
+      dependencies: [
+        { path: p.relFile, kind: "file" as const },
+        ...(p.isDiary ? [{ path: BLOG_DIR, kind: "directory" as const }] : []),
+      ],
       render: async () => {
         const source = await fs.readFile(p.file, "utf8");
         const { html } = await renderOrg(source, p.file);
@@ -108,6 +113,7 @@ export const host = {
             ogImage: buildOgImageUrl("post", p.title, p.description),
             canonicalUrl: `${SITE_URL}${p.url}`,
             children: raw(html),
+            diaryNav: p.isDiary ? adjacentDiaries(posts, p.stem) : undefined,
           }) as any,
         );
         return { html: `${DOC_PROLOGUE}${body}` };
