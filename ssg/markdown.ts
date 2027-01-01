@@ -96,7 +96,10 @@ function isChrome(node: Element): boolean {
   const cls = node.properties?.className;
   const classes = Array.isArray(cls) ? cls.map(String) : [];
   return (
-    classes.includes("list-none") || classes.includes("modal") || classes.includes("modal-toggle")
+    classes.includes("list-none") ||
+    classes.includes("modal") ||
+    classes.includes("modal-toggle") ||
+    classes.includes("heading-anchor")
   );
 }
 

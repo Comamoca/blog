@@ -80,3 +80,14 @@ span.shiki {
     content: none;
   }
 }
+
+/* 見出し先頭の `#` アンカー。typography のリンク装飾より優先させる */
+:is(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: 1rem;
+}
+
+.heading-anchor {
+  margin-right: 0.4em;
+  text-decoration: none;
+  opacity: 0.5;
+}
