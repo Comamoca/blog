@@ -12,6 +12,15 @@
 
 @source inline("py-3");
 
+/* Tailwind に text-autospace のユーティリティが無いため自前で定義する */
+@utility text-autospace-normal {
+  text-autospace: normal;
+}
+
+@utility text-autospace-none {
+  text-autospace: no-autospace;
+}
+
 body {
   font-family: "Sawarabi Gothic", sans-serif;
 }
@@ -51,6 +60,12 @@ span.shiki {
 }
 
 @layer base {
+  /* コードは字間が変わると桁が崩れるため自動スペースを入れない */
+  pre,
+  code {
+    @apply text-autospace-none;
+  }
+
   code {
     border-radius: var(--radius-sm);
     background-color: var(--color-slate-200);

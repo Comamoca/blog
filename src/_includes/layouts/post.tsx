@@ -82,7 +82,7 @@ export default function (data: PostLayoutData) {
           </>
         ) : null}
       </head>
-      <body>
+      <body className="text-autospace-normal">
         <Header />
         <main>
           <div className="justify-center">
