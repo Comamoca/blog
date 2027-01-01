@@ -189,8 +189,8 @@ importers:
         specifier: 3.16.0
         version: 3.16.0
       '@ox-content/unplugin':
-        specifier: 3.16.0
-        version: 3.16.0(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(rolldown@1.5.0)
+        specifier: 3.16.4
+        version: 3.16.4(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(rolldown@1.5.0)
       '@ox-content/vite-plugin':
         specifier: 3.16.4
         version: 3.16.4(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(katex@0.19.6)
@@ -650,8 +650,8 @@ packages:
   '@ox-content/napi@3.16.4':
     resolution: {integrity: sha512-8/+himt1Pf36lFvhIZ2GFkN+fKW0mXLAKVApsj64Scwy20cti24B28so32YG8/oVn+njWcXKSrPgJHtMndSJ8Q==}
 
-  '@ox-content/unplugin@3.16.0':
-    resolution: {integrity: sha512-cuP8gJd4U2SQf6sfIwNfARieYX4OJocDRkr+Eh25NfKyUmgDh6IUjF2F5+8K93D0NH/UHFR8vB1jUS56B9rB4Q==}
+  '@ox-content/unplugin@3.16.4':
+    resolution: {integrity: sha512-nERRUFTveWuYMiYD4CyBIBr5JD9pQ+tFa7dDvvMpQfOhyL5bZdUnd3mHdpsLLNV1jrP67OCZ6UqwuTrMJOdt5Q==}
 
   '@ox-content/vite-plugin@3.16.4':
     resolution: {integrity: sha512-yERGt3uhKmAB+gpX3LUbG50UCxQaLSfhILFjWkt4vtjdqq7yfdXs4o21BrENeWzikbh5XOeEAxDPiEBzxjINYA==}
@@ -3774,9 +3774,9 @@ snapshots:
       '@ox-content/binding-linux-x64-musl': 3.16.4
       '@ox-content/binding-win32-x64-msvc': 3.16.4
 
-  '@ox-content/unplugin@3.16.0(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(rolldown@1.5.0)':
+  '@ox-content/unplugin@3.16.4(@voidzero-dev/vite-plus-core@8.4.2000(jiti@2.7.0)(terser@5.51.2)(typescript@7.0.2)(yaml@2.9.1))(rolldown@1.5.0)':
     dependencies:
-      '@ox-content/napi': 3.16.0
+      '@ox-content/napi': 3.16.4
       '@rollup/pluginutils': 5.5.1
       markdown-it: 15.0.3
       markdown-it-anchor: 10.1.0(markdown-it@15.0.3)
