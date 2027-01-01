@@ -227,3 +227,56 @@ test("org レンダリング: 他言語のハイライトはテーマ差し替�
   assertStringIncludes(html, `<pre class="shiki`, "ts ブロックがハイライトされること");
   assert(/color:#CBA6F7/i.test(html), "catppuccin-mocha のキーワード色が出ること");
 });
+
+const HEADINGS = `#+TITLE: Headings
+
+* はじめに
+
+** 同じ見出し
+
+** 同じ見出し
+
+*** 三段目[fn:1]
+
+[fn:1] 見出しの脚注。
+`;
+
+const anchorsOf = (html: string) => [
+  ...html.matchAll(
+    /<h([1-6]) id="([^"]*)"><a class="heading-anchor" aria-label="([^"]*)" href="#([^"]*)">(#+)<\/a>/g,
+  ),
+];
+
+test("見出しアンカー: レベル分の # と自身の id へのリンクが先頭に付く", async () => {
+  const { html } = await renderOrg(HEADINGS, "headings.org", { headingAnchors: true });
+  const anchors = anchorsOf(html);
+
+  assertEquals(
+    anchors.map((m) => m[5]),
+    ["#", "##", "##", "###"],
+  );
+  for (const [, level, id, , href, marker] of anchors) {
+    assertEquals(marker.length, Number(level));
+    assertEquals(href, id);
+  }
+  assertEquals(anchors[0][2], "はじめに", "日本語見出しの id に # が混ざらないこと");
+  assertEquals(anchors[0][3], "「はじめに」へのリンク");
+  assertEquals(anchors[3][3], "「三段目」へのリンク", "脚注番号は読み上げラベルに含めない");
+  assertEquals(new Set(anchors.map((m) => m[2])).size, anchors.length, "id が重複しないこと");
+});
+
+test("見出しアンカー: 見出し内の脚注参照と脚注セクションが壊れない", async () => {
+  const { html } = await renderOrg(HEADINGS, "headings.org", { headingAnchors: true });
+
+  assertStringIncludes(html, `href="#fn.1" class="footref"`);
+  assertStringIncludes(html, `<section class="footnotes">`);
+  assert(!html.includes("Footnotes:"), "脚注セクションに見出しが出ないこと");
+});
+
+test("見出しアンカー: option なしでは id もアンカーも付かない", async () => {
+  const { html } = await renderOrg(HEADINGS, "headings.org");
+
+  assertStringIncludes(html, "<h1>はじめに</h1>");
+  assert(!html.includes("heading-anchor"));
+  assert(!/<h[1-6] id=/.test(html));
+});

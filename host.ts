@@ -97,7 +97,7 @@ export const host = {
       dependencies: [{ path: p.relFile, kind: "file" as const }],
       render: async () => {
         const source = await fs.readFile(p.file, "utf8");
-        const { html } = await renderOrg(source, p.file);
+        const { html } = await renderOrg(source, p.file, { headingAnchors: true });
         const body = renderToString(
           PostLayout({
             title: p.title,
