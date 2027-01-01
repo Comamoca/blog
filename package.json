@@ -15,7 +15,7 @@
   "dependencies": {
     "@ox-content/napi": "3.16.0",
     "@ox-content/unplugin": "3.16.0",
-    "@ox-content/vite-plugin": "3.16.0",
+    "@ox-content/vite-plugin": "3.16.4",
     "@shikijs/rehype": "^4.0.0",
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.1.16",
